@@ -1,0 +1,176 @@
+{
+ "schema": "agents-backlog/bot-candidates@1",
+ "priority": {
+  "1": "oversee Grok TUI terminals on the Macs and move them forward",
+  "2": "sweep inbox and act on new mail/quizzes",
+  "3": "post the queued videos",
+  "4": "create podcasts, incl. voice-memo podcasts with the confirmed ElevenLabs voice"
+ },
+ "owners": {
+  "agng2": "gbotm1",
+  "voice": "gbotv1",
+  "email": "gbote1"
+ },
+ "pointer": {
+  "source": "workspace:GbotAR0/apps/master-task-list/master-task-list.json",
+  "sha256": "89ad9e4459158e2f38d6675db8b1e71fb3f2b218cda7d99352730d242f4d8105",
+  "updatedAt": "2026-12-04 2:25 PM ET"
+ },
+ "count": 22,
+ "candidates": [
+  {
+   "id": "MTL-57",
+   "category": 1,
+   "title": "Grok TUI lane 01 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-58",
+   "category": 1,
+   "title": "Grok TUI lane 02 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-59",
+   "category": 1,
+   "title": "Grok TUI lane 03 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-60",
+   "category": 1,
+   "title": "Grok TUI lane 04 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-61",
+   "category": 1,
+   "title": "Grok TUI lane 05 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-62",
+   "category": 1,
+   "title": "Grok TUI lane 06 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-63",
+   "category": 1,
+   "title": "Grok TUI lane 07 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-64",
+   "category": 1,
+   "title": "Grok TUI lane 08 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-65",
+   "category": 1,
+   "title": "Grok TUI lane 09 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-66",
+   "category": 1,
+   "title": "Grok TUI lane 10 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-67",
+   "category": 1,
+   "title": "Grok TUI lane 11 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-68",
+   "category": 1,
+   "title": "Grok TUI lane 12 on the Studio: oversee and move forward",
+   "status": "in-progress",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-56",
+   "category": 2,
+   "title": "Actionable emails 2026-12-04",
+   "status": "queued",
+   "owner_lock": "gbote1"
+  },
+  {
+   "id": "MTL-10",
+   "category": 3,
+   "title": "AGNG collage video batch (1,001 videos)",
+   "status": "queued",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-12",
+   "category": 3,
+   "title": "Spark capsule videos (Daniel voice, paced rate)",
+   "status": "queued",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-33",
+   "category": 3,
+   "title": "Instagram-to-YouTube: 50 reels",
+   "status": "queued",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-35",
+   "category": 3,
+   "title": "Michigan marijuana video",
+   "status": "queued",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-37",
+   "category": 3,
+   "title": "Joyful Latin dance video",
+   "status": "queued",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-40",
+   "category": 3,
+   "title": "Russian apology video",
+   "status": "queued",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-41",
+   "category": 3,
+   "title": "AI rap video",
+   "status": "queued",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-43",
+   "category": 3,
+   "title": "AGNG-Rhizome 100 videos",
+   "status": "queued",
+   "owner_lock": null
+  },
+  {
+   "id": "MTL-34",
+   "category": 4,
+   "title": "Poetic voice memos queue",
+   "status": "queued",
+   "owner_lock": "gbotv1"
+  }
+ ]
+}

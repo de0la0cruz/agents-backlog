@@ -1,0 +1,7 @@
+{
+  "schema": "heartbeat-monitor/beats@2",
+  "example": false,
+  "generatedAt": null,
+  "note": "Ships empty. Same file shape as GbotF1's Heartbeat Monitor beats.json. GbotAR0 (single writer) copies real beats here from /api/heartbeats or the monitor; spawned local workers write beats/local-beats.jsonl (untracked).",
+  "beats": []
+}

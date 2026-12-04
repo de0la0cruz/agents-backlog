@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+runs/
+beats/local-beats.jsonl
+claude-backend.json
+.env
+*.local.json
+private-deny.txt
+.git-mesh/

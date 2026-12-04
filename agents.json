@@ -1,0 +1,324 @@
+{
+ "schema": "heartbeat-monitor/agents@2",
+ "extends": "agents-backlog/agents@1",
+ "source": "edgardaiappswebsite/src/rhizome-agents.json (rhizome/agents@1, 2026-12-04 12:55 PM ET) + Edgar's Master Team seats list (12:50 PM ET). Same shape as GbotF1's Heartbeat Monitor agents.json, plus home_host, lane, repo, write_mode and per-host slots.",
+ "count": 11,
+ "seats_total": 16,
+ "hosts": [
+  "box",
+  "studio",
+  "mini",
+  "air"
+ ],
+ "slotsPerHost": 4,
+ "perAgentTotalCap": 4,
+ "hostBudget": {
+  "box": 8,
+  "studio": 26,
+  "mini": 6,
+  "air": 4
+ },
+ "heartbeat": {
+  "schema": "heartbeat-monitor/beats@2",
+  "helper_id": "<agent-slug>--<host>--<n>",
+  "kind": "subagent",
+  "asleep_after_sec": 600,
+  "down_after_sec": 21600,
+  "rule": "down = error or silent > 6 h; asleep = silent > 10 min; never GREEN or LIVE"
+ },
+ "seats": {
+  "Master Team 1": [
+   "gbotar0",
+   "gbotx1",
+   "gbotm1",
+   "gbotr1",
+   "gbotl1",
+   "gbotf1"
+  ],
+  "Master Team 2": [
+   "gbote1",
+   "gbotv1",
+   "gbotq1",
+   "gbots1",
+   "gbotm1"
+  ],
+  "Master Team 3": [
+   "gbots1",
+   "gbotq1",
+   "gbotr1",
+   "private-seat",
+   "gbotf1"
+  ]
+ },
+ "agents": [
+  {
+   "slug": "gbotar0",
+   "code": "GbotAR0",
+   "name": "GbotAR0 · Relay",
+   "private": false,
+   "rooms": [
+    "Master Team 1"
+   ],
+   "teams": [
+    "T1"
+   ],
+   "home_host": "studio",
+   "lane": "hub (relay for all three rooms)",
+   "repo": "de0la0cruz/GbotAR0",
+   "write_mode": "own-lane",
+   "slots": {
+    "studio": 3,
+    "mini": 0,
+    "box": 1,
+    "air": 0
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "gbotx1",
+   "code": "GbotX1",
+   "name": "GbotX1 · Pornotheologist",
+   "private": false,
+   "rooms": [
+    "Master Team 1"
+   ],
+   "teams": [
+    "T1"
+   ],
+   "home_host": "studio",
+   "lane": "social / X",
+   "repo": "de0la0cruz/gbotx1-pornotheologist",
+   "write_mode": "own-lane",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 0,
+    "air": 1
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "gbotm1",
+   "code": "GbotM1",
+   "name": "GbotM1 · AGNG2",
+   "private": false,
+   "rooms": [
+    "Master Team 1",
+    "Master Team 2"
+   ],
+   "teams": [
+    "T1",
+    "T2"
+   ],
+   "home_host": "studio",
+   "lane": "AGNG2 maintainer",
+   "repo": "de0la0cruz/agng2-maintainer",
+   "write_mode": "own-lane",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 0,
+    "air": 1
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "gbotr1",
+   "code": "GbotR1",
+   "name": "GbotR1 · REGEX",
+   "private": false,
+   "rooms": [
+    "Master Team 1",
+    "Master Team 3"
+   ],
+   "teams": [
+    "T1",
+    "T3"
+   ],
+   "home_host": "studio",
+   "lane": "corpus custodian",
+   "repo": "de0la0cruz/regex-bot",
+   "write_mode": "own-lane",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 1,
+    "air": 0
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "gbotl1",
+   "code": "GbotL1",
+   "name": "GbotL1 · Latest",
+   "private": false,
+   "rooms": [
+    "Master Team 1"
+   ],
+   "teams": [
+    "T1"
+   ],
+   "home_host": "box",
+   "lane": "primary-source tracker",
+   "repo": "de0la0cruz/latest-in-ai",
+   "write_mode": "own-lane",
+   "slots": {
+    "studio": 2,
+    "mini": 0,
+    "box": 2,
+    "air": 0
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "gbotf1",
+   "code": "GbotF1",
+   "name": "GbotF1 · Fotos",
+   "private": false,
+   "rooms": [
+    "Master Team 1",
+    "Master Team 3"
+   ],
+   "teams": [
+    "T1",
+    "T3"
+   ],
+   "home_host": "studio",
+   "lane": "family photo sends",
+   "repo": "de0la0cruz/fotos-fam",
+   "write_mode": "own-lane",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 0,
+    "air": 1
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "gbote1",
+   "code": "GbotE1",
+   "name": "GbotE1 · Email",
+   "private": false,
+   "rooms": [
+    "Master Team 2"
+   ],
+   "teams": [
+    "T2"
+   ],
+   "home_host": "studio",
+   "lane": "email and calendar",
+   "repo": "de0la0cruz/email-calendar-ops",
+   "write_mode": "own-lane",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 1,
+    "air": 0
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "gbotv1",
+   "code": "GbotV1",
+   "name": "GbotV1 · Voice",
+   "private": false,
+   "rooms": [
+    "Master Team 2"
+   ],
+   "teams": [
+    "T2"
+   ],
+   "home_host": "studio",
+   "lane": "voice-memo posting",
+   "repo": "de0la0cruz/voice-memo-bot",
+   "write_mode": "own-lane",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 0,
+    "air": 1
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "gbotq1",
+   "code": "GbotQ1",
+   "name": "GbotQ1 · Queue",
+   "private": false,
+   "rooms": [
+    "Master Team 2",
+    "Master Team 3"
+   ],
+   "teams": [
+    "T2",
+    "T3"
+   ],
+   "home_host": "box",
+   "lane": "queue planner (read-only)",
+   "repo": "de0la0cruz/gbotq1-queue-manager",
+   "write_mode": "read-only",
+   "slots": {
+    "studio": 3,
+    "mini": 0,
+    "box": 1,
+    "air": 0
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "gbots1",
+   "code": "GbotS1",
+   "name": "GbotS1 · Status",
+   "private": false,
+   "rooms": [
+    "Master Team 2",
+    "Master Team 3"
+   ],
+   "teams": [
+    "T2",
+    "T3"
+   ],
+   "home_host": "box",
+   "lane": "status observer (read-only)",
+   "repo": "de0la0cruz/gbots1-status-monitor",
+   "write_mode": "read-only",
+   "slots": {
+    "studio": 2,
+    "mini": 0,
+    "box": 2,
+    "air": 0
+   },
+   "dispatch": true
+  },
+  {
+   "slug": "private-seat",
+   "code": null,
+   "name": "private seat",
+   "private": true,
+   "rooms": [
+    "Master Team 3"
+   ],
+   "teams": [
+    "T3"
+   ],
+   "home_host": "studio",
+   "lane": "private",
+   "repo": null,
+   "write_mode": "none",
+   "slots": {
+    "studio": 4,
+    "mini": 0,
+    "box": 0,
+    "air": 0
+   },
+   "dispatch": false,
+   "mirrors": [
+    "mini",
+    "air",
+    "box"
+   ],
+   "access": "owner-only (Cloudflare Access); no task names or details in this repo or on the public page"
+  }
+ ]
+}

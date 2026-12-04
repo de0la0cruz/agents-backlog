@@ -1,0 +1,73 @@
+{
+ "schema": "agents-backlog/q1-queue@1",
+ "importedAt": "2026-12-04T19:43:52Z",
+ "found": true,
+ "rows": [
+  {
+   "id": "GAR-47",
+   "title": "Four-Host Maximization SOP + modular themed sub-apps + Apps Directory Page",
+   "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+  },
+  {
+   "id": "GAR-46",
+   "title": "Standing Git-Tree rule appended to SOPs + GbotAR0 git tree init/push",
+   "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+  },
+  {
+   "id": "GAR-43",
+   "title": "Priority 3 four-host GbotAR0 replication",
+   "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+  },
+  {
+   "id": "GAR-44",
+   "title": "Lane D 4-host disk audit / cleanup sweep",
+   "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+  },
+  {
+   "id": "GAR-40",
+   "title": "Publishing split + both Desktop symlinks re-pointed and verified",
+   "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+  },
+  {
+   "id": "GAR-42",
+   "title": "Recency-weighted chat archive, SHA-256 verified, 31,830 B",
+   "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+  },
+  {
+   "id": "GAR-45",
+   "title": "Lane E · Podcast Weekly AI Updates verification",
+   "section": "For Review — awaiting Edgar (3)"
+  },
+  {
+   "id": "GAR-37",
+   "title": "Lane A · Gallery 44 GB `aphorisms real extras` Drive upload",
+   "section": "For Review — awaiting Edgar (3)"
+  },
+  {
+   "id": "GAR-50",
+   "title": "`edgardelacruz.com` + AGNG site pages update",
+   "section": "For Review — awaiting Edgar (3)"
+  },
+  {
+   "id": "GAR-38",
+   "title": "Lane B · stream `04 Workbench` 36.17 GiB Mini → Studio archive",
+   "section": "Active (5)"
+  },
+  {
+   "id": "GAR-49",
+   "title": "`.agng/aen-production-unpark` 4.2 GB zip → Studio → Drive",
+   "section": "Active (5)"
+  },
+  {
+   "id": "GAR-51",
+   "title": "Stage 2 · SOP-GitArchitecture.md + 5-SOP byte-identical sync across Mini, Studio, Air, Box",
+   "section": "Active (5)"
+  }
+ ],
+ "pointer": {
+  "source": "workspace:GbotAR0/apps/gbotq1-queue-manager/QUEUE_STATE.md",
+  "sha256": "c4dd19367f9c6cd5b2e38f2e616668d5941a4138b041cc9db7ab3410b3110fe0",
+  "mtime": "2026-12-04T18:58:09.593630+00:00"
+ },
+ "use": "reference only: shown next to the plan and used to confirm the priority order; rows are not dispatched (the board predates the current master list)"
+}

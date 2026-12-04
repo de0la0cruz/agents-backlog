@@ -1,0 +1,328 @@
+{
+ "schema": "agents-backlog/critical-path@1",
+ "updated": "2026-12-04T14:45:00-05:00",
+ "timezone": "America/Detroit",
+ "authority": "Edgar's priority order (2026-12-03 9:50 PM ET, restated 2026-12-04): 1 copy all apps into Edgar's AI Applications on all hosts and iCloud with zero deletions; 2 the website, 180-app map, registry and /topology; 3 posting, with voice-memo catch-up lowest.",
+ "rules": [
+  "Zero deletions, write-forward only; originals removed only after verification and Edgar's own say-so.",
+  "Single writer per folder: two items whose targets overlap on the same host never run at the same time (SOP-WorkStealing).",
+  "A gated item is shown as blocked-on-Edgar and is never dispatched until the gate is cleared in this file by GbotAR0.",
+  "Mini keeps 5 GB free; big binaries (Chaucer and 20 GB+ folders) stay off the Mini and Air, which get a POINTER.md instead.",
+  "Status words: queued, dispatched, running, done, blocked-on-Edgar, asleep, down. Never GREEN or LIVE."
+ ],
+ "target_syntax": "<host>:<path> (host = box|studio|mini|air|icloud), repo:<name>, or mtl:<master-task id>. Overlap = same host and one path is a prefix of the other.",
+ "stages": [
+  {
+   "stage": 1,
+   "title": "Copy every app into Edgar's AI Applications on all hosts and iCloud (zero deletions)",
+   "items": [
+    {
+     "id": "CP1-01",
+     "title": "Fill the Mini copy from the Studio (no big binaries; POINTER.md for them); keep 5 GB free",
+     "owner": "gbotar0",
+     "host": "mini",
+     "targets": [
+      "mini:~/Edgar's AI Applications"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP1-02",
+     "title": "Fill the Air copy from the Studio (no big binaries; POINTER.md for them)",
+     "owner": "gbotar0",
+     "host": "air",
+     "targets": [
+      "air:~/Edgar's AI Applications"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP1-03",
+     "title": "Fill the iCloud copy from the Studio, including the full Chaucer copy",
+     "owner": "gbotar0",
+     "host": "studio",
+     "targets": [
+      "icloud:Edgar's AI Applications"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP1-04",
+     "title": "Fill the box copy (apps/ mirror) from the Studio",
+     "owner": "gbotar0",
+     "host": "box",
+     "targets": [
+      "box:/workspace/edgars-ai-applications/apps"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP1-05",
+     "title": "Re-audit parity per host: whole apps complete out of the manifest",
+     "owner": "gbote1",
+     "host": "box",
+     "targets": [],
+     "mode": "read-only",
+     "stealable": false,
+     "depends_on": [
+      "CP1-01",
+      "CP1-02",
+      "CP1-03",
+      "CP1-04"
+     ],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP1-06",
+     "title": "Align measurement with GbotE1 (same folders, same manifest) and update the status board",
+     "owner": "gbots1",
+     "host": "box",
+     "targets": [],
+     "mode": "read-only",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP1-07",
+     "title": "Merge the two iCloud application folders into one Edgar's AI Applications folder (copy-in, M1's folder excluded)",
+     "owner": "gbotar0",
+     "host": "studio",
+     "targets": [
+      "icloud:Edgar's AI Applications"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [
+      "CP1-03"
+     ],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP1-08",
+     "title": "Scan the Studio desktop and iCloud for new playable app folders and list them for intake",
+     "owner": "gbotq1",
+     "host": "studio",
+     "targets": [],
+     "mode": "read-only",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP1-09",
+     "title": "Set up an on-demand pull path (SSH) from the Mini and Air to the Studio for big files",
+     "owner": "gbotar0",
+     "host": "studio",
+     "targets": [
+      "studio:~/.ssh-pull-notes"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [],
+     "gate": "Edgar confirms the SSH path in his 1:1",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "stage": 2,
+   "title": "Website, 180-app map, registry and /topology",
+   "items": [
+    {
+     "id": "CP2-01",
+     "title": "Review and merge GbotV1's v4 rhizome rooms branch",
+     "owner": "gbotar0",
+     "host": "box",
+     "targets": [
+      "repo:edgardaiappswebsite"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP2-02",
+     "title": "Merge the /agents page (this app's mirror) into the website",
+     "owner": "gbotar0",
+     "host": "box",
+     "targets": [
+      "repo:edgardaiappswebsite"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [
+      "CP2-01"
+     ],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP2-03",
+     "title": "Refresh the registry and 180-app map after the copy",
+     "owner": "gbotar0",
+     "host": "box",
+     "targets": [
+      "repo:edgardaiappswebsite/src/registry.json"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [
+      "CP1-05"
+     ],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP2-04",
+     "title": "Deploy edgaraiapps.com",
+     "owner": "gbotar0",
+     "host": "box",
+     "targets": [
+      "repo:edgardaiappswebsite"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [],
+     "gate": "Edgar's Cloudflare sign-in in his 1:1",
+     "status": "open"
+    },
+    {
+     "id": "CP2-05",
+     "title": "Verify Cloudflare Access owner-only on /monitor, /api/heartbeats and the private seat",
+     "owner": "gbotar0",
+     "host": "box",
+     "targets": [],
+     "mode": "read-only",
+     "stealable": false,
+     "depends_on": [
+      "CP2-04"
+     ],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP2-06",
+     "title": "Wire heartbeat v2 for every agent and helper (beats@2, <agent>--<host>--<n>)",
+     "owner": "gbotf1",
+     "host": "studio",
+     "targets": [
+      "repo:fotos-fam/heartbeat"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "stage": 3,
+   "title": "Posting (voice-memo catch-up lowest)",
+   "items": [
+    {
+     "id": "CP3-01",
+     "title": "Latest in AI digest (approved auto-digest)",
+     "owner": "gbotl1",
+     "host": "box",
+     "targets": [
+      "repo:latest-in-ai"
+     ],
+     "mode": "write",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP3-02",
+     "title": "Prepare X post drafts for review (no posting without Edgar)",
+     "owner": "gbotx1",
+     "host": "studio",
+     "targets": [
+      "repo:gbotx1-pornotheologist/drafts"
+     ],
+     "mode": "draft-only",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    },
+    {
+     "id": "CP3-03",
+     "title": "Voice memo catch-up drafts (lowest priority; no posting without Edgar)",
+     "owner": "gbotv1",
+     "host": "studio",
+     "targets": [
+      "repo:voice-memo-bot/drafts"
+     ],
+     "mode": "draft-only",
+     "stealable": false,
+     "depends_on": [],
+     "gate": null,
+     "status": "open"
+    }
+   ]
+  }
+ ],
+ "per_agent_fill": {
+  "note": "When an agent still has idle slots after the stages above, it gets read-only upkeep in its own lane, so every agent stays busy without touching another lane's folders.",
+  "templates": [
+   {
+    "id": "UP-hb",
+    "title": "Send heartbeat v2 beats for {agent} helpers on {host}",
+    "mode": "own-lane",
+    "targets": [
+     "repo:{repo}/heartbeat@{host}"
+    ]
+   },
+   {
+    "id": "UP-parity",
+    "title": "Check {agent}'s own app copy on {host} against the Studio source (read-only)",
+    "mode": "read-only",
+    "targets": []
+   },
+   {
+    "id": "UP-sop",
+    "title": "Tailor the Cosmos BFT section of {agent}'s SOP to its own app",
+    "mode": "own-lane",
+    "targets": [
+     "repo:{repo}/SOP.md"
+    ],
+    "depends_on": [
+     "CP1-05"
+    ],
+    "note": "Edgar: the Cosmos SOP is tailored per app, after that app's copy is complete on every host"
+   },
+   {
+    "id": "UP-tests",
+    "title": "Run {agent}'s app tests and Ollama status play on {host} (read-only)",
+    "mode": "read-only",
+    "targets": []
+   }
+  ]
+ }
+}

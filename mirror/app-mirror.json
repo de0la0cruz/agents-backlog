@@ -1,0 +1,1853 @@
+{
+ "schema": "agents-backlog/app-mirror@1",
+ "rule": "complete = files and bytes >= 98% of the largest copy (GbotE1's rule); mirrored = complete on all five locations (box, Studio, Air, Mini, iCloud). Big binaries kept off the Mini and Air by Edgar's decision count as partial there until POINTER.md rules are folded into the audit.",
+ "sources": {
+  "parity": {
+   "source": "workspace:edgars-ai-applications-parity-2026-12-04.md",
+   "sha256": "cc3a9bed247f9d4aaa7ba611ff1b525d6c9817eff91065d0b5c8e513a7bea375",
+   "generated": "2026-12-04 13:37 America/Detroit"
+  },
+  "chaucer_subapps": {
+   "source": "workspace:ollama-app-audit-2026-12-04/menu-subapps.json",
+   "sha256": "561e25f7c56b5ddbda7c750bbf193ba5959a5c0dd0dfa483c78a289479b0dc02"
+  }
+ },
+ "apps": [
+  {
+   "n": 1,
+   "slug": "gbotar0",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "complete",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 2,
+   "slug": "bot-agng2-maintainer",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "complete",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 3,
+   "slug": "bot-antigod-notgod-rhizombics-podcast",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 4,
+   "slug": "bot-context-memory-bridge",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 5,
+   "slug": "bot-email-calendar-ops",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "complete",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 6,
+   "slug": "bot-fotos-fam",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 7,
+   "slug": "bot-gbotq1-queue-manager",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 8,
+   "slug": "bot-gbots1-status-monitor",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 9,
+   "slug": "bot-latest-in-ai",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 10,
+   "slug": "bot-master-team-1",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 11,
+   "slug": "bot-master-team-2",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 12,
+   "slug": "bot-master-team-3",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 13,
+   "slug": "bot-master-teams",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 14,
+   "slug": "bot-pornotheologist",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 15,
+   "slug": "bot-regex-bot",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "complete",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 16,
+   "slug": "bot-voice-memo-bot",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "complete",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 17,
+   "slug": "master-task-list",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "complete",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 18,
+   "slug": "voice-memo-bot-desktop",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "complete",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 19,
+   "slug": "muse-ai",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "complete",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 20,
+   "slug": "olympus",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 21,
+   "slug": "latest-in-ai-desktop",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "partial",
+    "air": "partial",
+    "mini": "missing",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 22,
+   "slug": "consolidated-apps",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "missing",
+    "air": "complete",
+    "mini": "complete",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 23,
+   "slug": "codex",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "partial",
+    "air": "complete",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 24,
+   "slug": "autoposting",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "partial",
+    "air": "complete",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 25,
+   "slug": "chaucer",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "complete",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "missing"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 26,
+   "slug": "aphorism-reel",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "missing",
+    "air": "partial",
+    "mini": "partial",
+    "icloud": "missing"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 27,
+   "slug": "agng2-box-frontier",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "complete",
+    "mini": "complete",
+    "icloud": "complete"
+   },
+   "mirrored": true
+  },
+  {
+   "n": 28,
+   "slug": "fotos-fam-app",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "complete",
+    "mini": "complete",
+    "icloud": "complete"
+   },
+   "mirrored": true
+  },
+  {
+   "n": 29,
+   "slug": "chaucer-studio",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 30,
+   "slug": "gbotar0-status-tracker",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "partial",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 31,
+   "slug": "edgars-life-feed",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "complete",
+    "air": "partial",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 32,
+   "slug": "regex-bot-desktop",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 33,
+   "slug": "agng-posting",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "missing",
+    "mini": "complete",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 34,
+   "slug": "agng-posting-app",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 35,
+   "slug": "agng-mistral",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 36,
+   "slug": "mistral-agng2",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 37,
+   "slug": "agng-rhizome-production",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 38,
+   "slug": "charm",
+   "private": false,
+   "hosts": {
+    "box": "partial",
+    "studio": "partial",
+    "air": "missing",
+    "mini": "complete",
+    "icloud": "partial"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 39,
+   "slug": "sapp0-operations",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 40,
+   "slug": "french-woman-podcast",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 41,
+   "slug": "playing-god",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 42,
+   "slug": "how-to-deal-with-edgar",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 43,
+   "slug": "chaucer-shards",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 44,
+   "slug": "anima-renaissance",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 45,
+   "slug": "private-app-01",
+   "private": true,
+   "hosts": {
+    "box": "missing",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 46,
+   "slug": "archives-frankie",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 47,
+   "slug": "icloud-agng-posting-continuations",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 48,
+   "slug": "icloud-latest-in-ai",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 49,
+   "slug": "icloud-muse-ai",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 50,
+   "slug": "icloud-voice-memos-canon",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 51,
+   "slug": "icloud-voice-transcripts",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 52,
+   "slug": "icloud-fotos-fam",
+   "private": false,
+   "hosts": {
+    "box": "missing",
+    "studio": "complete",
+    "air": "missing",
+    "mini": "missing",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  },
+  {
+   "n": 53,
+   "slug": "capp0",
+   "private": false,
+   "hosts": {
+    "box": "complete",
+    "studio": "missing",
+    "air": "missing",
+    "mini": "complete",
+    "icloud": "complete"
+   },
+   "mirrored": false
+  }
+ ],
+ "chaucer_subapps": [
+  {
+   "slug": "agent-board",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "ai-tree",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "aikido-security",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "answering-bell",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "application-calendar-deck",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "applications",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "archive-and-ledger",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "archive-vault",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "assignment-atelier",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "audit-trail",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "backend-progress",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-01",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "calendar-atelier",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "completed-hall",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "conductors-podium",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-02",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-03",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "cosmos-desk",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "cosmos-underground",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "critical-list",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "daily-personality-quiz",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "daily-rhythm-desk",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "daily-series-stage",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "daily-updates",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-04",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-05",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-06",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-07",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "entropy-the-game",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "essay-engine-room",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-08",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "grants",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-09",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "hosts-watchtower",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "interview-chase",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "invitation-desk",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-10",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "latest-in-ai",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "les-bonheurs",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "les-bonheurs-podcast",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "linkedin-influencer-desk",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "master-task-list",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "meditating-inside-the-storm",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-11",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-12",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "mushroom-channel",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "narration-studio",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "ollama-engine-room",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "operating-library",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "operations-console",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "operations-deck",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-13",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "philosophy-schools",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "podcast-video-posting",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "posting-command",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "psychology-philosophy-jobs",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "qubit-gates-playground",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "scholarships",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "sibling-channels",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "six-surfaces",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "sop-modus-operandi",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "star-one",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "the-application-calendar",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "the-doctrine",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "the-listening-hall",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "the-motifs",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "the-play-card-app",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "the-replica",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "chaucer-private-14",
+   "private": true,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  },
+  {
+   "slug": "video-atelier",
+   "private": false,
+   "hosts": {
+    "studio": "present (source; Ollama-audited there)",
+    "box": "present",
+    "air": "not checked per sub-app (Chaucer parent: partial)",
+    "mini": "not checked per sub-app (Chaucer parent: partial)",
+    "icloud": "not checked per sub-app (Chaucer parent: missing)"
+   },
+   "verified_on": [
+    "studio",
+    "box"
+   ],
+   "mirrored": false
+  }
+ ],
+ "counts": {
+  "manifest_apps_listed": 53,
+  "mirrored_all_five": 2,
+  "complete_by_host": {
+   "box": 25,
+   "studio": 30,
+   "air": 5,
+   "mini": 9,
+   "icloud": 33
+  },
+  "present_by_host": {
+   "box": 42,
+   "studio": 50,
+   "air": 29,
+   "mini": 28,
+   "icloud": 51
+  },
+  "chaucer_subapps_listed": 70,
+  "chaucer_subapps_on_studio_and_box": 70,
+  "chaucer_subapps_mirrored_verified": 0,
+  "masked": {
+   "apps": 1,
+   "chaucer_subapps": 14
+  }
+ }
+}

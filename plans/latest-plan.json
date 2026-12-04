@@ -1,0 +1,1034 @@
+{
+ "schema": "agents-backlog/plan@1",
+ "at": "2026-12-04T20:00:52Z",
+ "host": "box",
+ "mode": "Ollama-reviewed (qwen2.5:0.5b)",
+ "plan": {
+  "assignments": [
+   {
+    "slot": "gbotar0--studio--1",
+    "agent": "gbotar0",
+    "host": "studio",
+    "item_id": "CP1-01",
+    "title": "Fill the Mini copy from the Studio (no big binaries; POINTER.md for them); keep 5 GB free",
+    "stage": 1,
+    "mode": "write",
+    "targets": [
+     "mini:~/Edgar's AI Applications"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotar0--studio--2",
+    "agent": "gbotar0",
+    "host": "studio",
+    "item_id": "CP1-02",
+    "title": "Fill the Air copy from the Studio (no big binaries; POINTER.md for them)",
+    "stage": 1,
+    "mode": "write",
+    "targets": [
+     "air:~/Edgar's AI Applications"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotar0--studio--3",
+    "agent": "gbotar0",
+    "host": "studio",
+    "item_id": "CP1-03",
+    "title": "Fill the iCloud copy from the Studio, including the full Chaucer copy",
+    "stage": 1,
+    "mode": "write",
+    "targets": [
+     "icloud:Edgar's AI Applications"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotar0--box--1",
+    "agent": "gbotar0",
+    "host": "box",
+    "item_id": "CP1-04",
+    "title": "Fill the box copy (apps/ mirror) from the Studio",
+    "stage": 1,
+    "mode": "write",
+    "targets": [
+     "box:/workspace/edgars-ai-applications/apps"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbots1--box--1",
+    "agent": "gbots1",
+    "host": "box",
+    "item_id": "CP1-06",
+    "title": "Align measurement with GbotE1 (same folders, same manifest) and update the status board",
+    "stage": 1,
+    "mode": "read-only",
+    "targets": [],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotq1--studio--1",
+    "agent": "gbotq1",
+    "host": "studio",
+    "item_id": "CP1-08",
+    "title": "Scan the Studio desktop and iCloud for new playable app folders and list them for intake",
+    "stage": 1,
+    "mode": "read-only",
+    "targets": [],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotf1--studio--1",
+    "agent": "gbotf1",
+    "host": "studio",
+    "item_id": "CP2-06",
+    "title": "Wire heartbeat v2 for every agent and helper (beats@2, <agent>--<host>--<n>)",
+    "stage": 2,
+    "mode": "write",
+    "targets": [
+     "repo:fotos-fam/heartbeat"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotl1--box--1",
+    "agent": "gbotl1",
+    "host": "box",
+    "item_id": "CP3-01",
+    "title": "Latest in AI digest (approved auto-digest)",
+    "stage": 3,
+    "mode": "write",
+    "targets": [
+     "repo:latest-in-ai"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotx1--studio--1",
+    "agent": "gbotx1",
+    "host": "studio",
+    "item_id": "CP3-02",
+    "title": "Prepare X post drafts for review (no posting without Edgar)",
+    "stage": 3,
+    "mode": "draft-only",
+    "targets": [
+     "repo:gbotx1-pornotheologist/drafts"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotv1--studio--1",
+    "agent": "gbotv1",
+    "host": "studio",
+    "item_id": "CP3-03",
+    "title": "Voice memo catch-up drafts (lowest priority; no posting without Edgar)",
+    "stage": 3,
+    "mode": "draft-only",
+    "targets": [
+     "repo:voice-memo-bot/drafts"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotx1--studio--2",
+    "agent": "gbotx1",
+    "host": "studio",
+    "item_id": "UP-hb:gbotx1:studio",
+    "title": "Send heartbeat v2 beats for GbotX1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:gbotx1-pornotheologist/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotx1--mini--1",
+    "agent": "gbotx1",
+    "host": "mini",
+    "item_id": "UP-hb:gbotx1:mini",
+    "title": "Send heartbeat v2 beats for GbotX1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:gbotx1-pornotheologist/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotx1--air--1",
+    "agent": "gbotx1",
+    "host": "air",
+    "item_id": "UP-hb:gbotx1:air",
+    "title": "Send heartbeat v2 beats for GbotX1 helpers on air",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:gbotx1-pornotheologist/heartbeat@air"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotm1--studio--1",
+    "agent": "gbotm1",
+    "host": "studio",
+    "item_id": "UP-hb:gbotm1:studio",
+    "title": "Send heartbeat v2 beats for GbotM1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:agng2-maintainer/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotm1--studio--2",
+    "agent": "gbotm1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotm1:studio",
+    "title": "Check GbotM1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotm1--mini--1",
+    "agent": "gbotm1",
+    "host": "mini",
+    "item_id": "UP-hb:gbotm1:mini",
+    "title": "Send heartbeat v2 beats for GbotM1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:agng2-maintainer/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotm1--air--1",
+    "agent": "gbotm1",
+    "host": "air",
+    "item_id": "UP-hb:gbotm1:air",
+    "title": "Send heartbeat v2 beats for GbotM1 helpers on air",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:agng2-maintainer/heartbeat@air"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotr1--box--1",
+    "agent": "gbotr1",
+    "host": "box",
+    "item_id": "UP-hb:gbotr1:box",
+    "title": "Send heartbeat v2 beats for GbotR1 helpers on box",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:regex-bot/heartbeat@box"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotr1--studio--1",
+    "agent": "gbotr1",
+    "host": "studio",
+    "item_id": "UP-hb:gbotr1:studio",
+    "title": "Send heartbeat v2 beats for GbotR1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:regex-bot/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotr1--studio--2",
+    "agent": "gbotr1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotr1:studio",
+    "title": "Check GbotR1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotr1--mini--1",
+    "agent": "gbotr1",
+    "host": "mini",
+    "item_id": "UP-hb:gbotr1:mini",
+    "title": "Send heartbeat v2 beats for GbotR1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:regex-bot/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotl1--box--2",
+    "agent": "gbotl1",
+    "host": "box",
+    "item_id": "UP-parity:gbotl1:box",
+    "title": "Check GbotL1's own app copy on box against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotl1--studio--1",
+    "agent": "gbotl1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotl1:studio",
+    "title": "Check GbotL1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotl1--studio--2",
+    "agent": "gbotl1",
+    "host": "studio",
+    "item_id": "UP-tests:gbotl1:studio",
+    "title": "Run GbotL1's app tests and Ollama status play on studio (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotf1--studio--2",
+    "agent": "gbotf1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotf1:studio",
+    "title": "Check GbotF1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotf1--mini--1",
+    "agent": "gbotf1",
+    "host": "mini",
+    "item_id": "UP-parity:gbotf1:mini",
+    "title": "Check GbotF1's own app copy on mini against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotf1--air--1",
+    "agent": "gbotf1",
+    "host": "air",
+    "item_id": "UP-parity:gbotf1:air",
+    "title": "Check GbotF1's own app copy on air against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbote1--box--1",
+    "agent": "gbote1",
+    "host": "box",
+    "item_id": "UP-hb:gbote1:box",
+    "title": "Send heartbeat v2 beats for GbotE1 helpers on box",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:email-calendar-ops/heartbeat@box"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbote1--studio--1",
+    "agent": "gbote1",
+    "host": "studio",
+    "item_id": "UP-hb:gbote1:studio",
+    "title": "Send heartbeat v2 beats for GbotE1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:email-calendar-ops/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbote1--studio--2",
+    "agent": "gbote1",
+    "host": "studio",
+    "item_id": "UP-parity:gbote1:studio",
+    "title": "Check GbotE1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbote1--mini--1",
+    "agent": "gbote1",
+    "host": "mini",
+    "item_id": "UP-hb:gbote1:mini",
+    "title": "Send heartbeat v2 beats for GbotE1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:email-calendar-ops/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotv1--studio--2",
+    "agent": "gbotv1",
+    "host": "studio",
+    "item_id": "UP-hb:gbotv1:studio",
+    "title": "Send heartbeat v2 beats for GbotV1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:voice-memo-bot/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotv1--mini--1",
+    "agent": "gbotv1",
+    "host": "mini",
+    "item_id": "UP-hb:gbotv1:mini",
+    "title": "Send heartbeat v2 beats for GbotV1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:voice-memo-bot/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotv1--air--1",
+    "agent": "gbotv1",
+    "host": "air",
+    "item_id": "UP-hb:gbotv1:air",
+    "title": "Send heartbeat v2 beats for GbotV1 helpers on air",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:voice-memo-bot/heartbeat@air"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotq1--box--1",
+    "agent": "gbotq1",
+    "host": "box",
+    "item_id": "UP-parity:gbotq1:box",
+    "title": "Check GbotQ1's own app copy on box against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotq1--studio--2",
+    "agent": "gbotq1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotq1:studio",
+    "title": "Check GbotQ1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotq1--studio--3",
+    "agent": "gbotq1",
+    "host": "studio",
+    "item_id": "UP-tests:gbotq1:studio",
+    "title": "Run GbotQ1's app tests and Ollama status play on studio (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbots1--box--2",
+    "agent": "gbots1",
+    "host": "box",
+    "item_id": "UP-parity:gbots1:box",
+    "title": "Check GbotS1's own app copy on box against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbots1--studio--1",
+    "agent": "gbots1",
+    "host": "studio",
+    "item_id": "UP-parity:gbots1:studio",
+    "title": "Check GbotS1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbots1--studio--2",
+    "agent": "gbots1",
+    "host": "studio",
+    "item_id": "UP-tests:gbots1:studio",
+    "title": "Run GbotS1's app tests and Ollama status play on studio (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   }
+  ],
+  "deferred": [
+   {
+    "id": "CP2-01",
+    "title": "Review and merge GbotV1's v4 rhizome rooms branch",
+    "owner": "gbotar0",
+    "host": "box",
+    "targets": [
+     "repo:edgardaiappswebsite"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [],
+    "gate": null,
+    "status": "open",
+    "stage": 2,
+    "source": "critical-path",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-011",
+    "title": "Studio GbotAR0 branch diverged from origin/main (reported ahead 2-3, behind 43): clean write-forward sync onto current origin/main, no force",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-011"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 1,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-071",
+    "title": "MacBook Air catch-up",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-071"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 1,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-053",
+    "title": "Open-source application on GitHub for peer review and feedback",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-053"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 2,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-034",
+    "title": "AGNG collage video batch (1,001 videos)",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-034"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-036",
+    "title": "Spark capsule videos (Daniel voice, paced rate)",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-036"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-037",
+    "title": "AGNG engagement posts",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-037"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-054",
+    "title": "Bluesky: 2,000 posts + mutuals rebuild",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-054"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-055",
+    "title": "Threads: 1,000 posts",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-055"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-056",
+    "title": "Truth Social: 5,000 posts + 500 follows",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-056"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-057",
+    "title": "Instagram-to-YouTube: 50 reels",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-057"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-058",
+    "title": "Poetic voice memos queue",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-058"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-059",
+    "title": "Michigan marijuana video",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-059"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-061",
+    "title": "Joyful Latin dance video",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-061"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-062",
+    "title": "Never-arrive spy film",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-062"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-064",
+    "title": "Russian apology video",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-064"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-065",
+    "title": "AI rap video",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-065"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-067",
+    "title": "AGNG-Rhizome 100 videos",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-067"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-068",
+    "title": "Per-platform post lists to iCloud",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-068"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-069",
+    "title": "AGNG Posting app",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-069"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 3,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-060",
+    "title": "Silence Is My Purity",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-060"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 4,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-063",
+    "title": "The Last Second",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-063"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 4,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-066",
+    "title": "Pornotheology-is-dead",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-066"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 4,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   },
+   {
+    "id": "GM-070",
+    "title": "GbotL1 APPLY CLI updates",
+    "owner": "gbotar0",
+    "host": null,
+    "targets": [
+     "mtl:GM-070"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "stage": 4,
+    "source": "master-task-list",
+    "why": "owner gbotar0 has no idle slot"
+   }
+  ],
+  "blocked": [
+   {
+    "id": "CP1-09",
+    "title": "Set up an on-demand pull path (SSH) from the Mini and Air to the Studio for big files",
+    "owner": "gbotar0",
+    "host": "studio",
+    "targets": [
+     "studio:~/.ssh-pull-notes"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [],
+    "gate": "Edgar confirms the SSH path in his 1:1",
+    "status": "open",
+    "stage": 1,
+    "source": "critical-path",
+    "why": "blocked-on-Edgar: Edgar confirms the SSH path in his 1:1"
+   },
+   {
+    "id": "CP2-04",
+    "title": "Deploy edgaraiapps.com",
+    "owner": "gbotar0",
+    "host": "box",
+    "targets": [
+     "repo:edgardaiappswebsite"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [],
+    "gate": "Edgar's Cloudflare sign-in in his 1:1",
+    "status": "open",
+    "stage": 2,
+    "source": "critical-path",
+    "why": "blocked-on-Edgar: Edgar's Cloudflare sign-in in his 1:1"
+   }
+  ],
+  "waiting": [
+   {
+    "id": "CP1-05",
+    "title": "Re-audit parity per host: whole apps complete out of the manifest",
+    "owner": "gbote1",
+    "host": "box",
+    "targets": [],
+    "mode": "read-only",
+    "stealable": false,
+    "depends_on": [
+     "CP1-01",
+     "CP1-02",
+     "CP1-03",
+     "CP1-04"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 1,
+    "source": "critical-path",
+    "why": "waiting on CP1-01, CP1-02, CP1-03, CP1-04"
+   },
+   {
+    "id": "CP1-07",
+    "title": "Merge the two iCloud application folders into one Edgar's AI Applications folder (copy-in, M1's folder excluded)",
+    "owner": "gbotar0",
+    "host": "studio",
+    "targets": [
+     "icloud:Edgar's AI Applications"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [
+     "CP1-03"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 1,
+    "source": "critical-path",
+    "why": "waiting on CP1-03"
+   },
+   {
+    "id": "CP2-02",
+    "title": "Merge the /agents page (this app's mirror) into the website",
+    "owner": "gbotar0",
+    "host": "box",
+    "targets": [
+     "repo:edgardaiappswebsite"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [
+     "CP2-01"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 2,
+    "source": "critical-path",
+    "why": "waiting on CP2-01"
+   },
+   {
+    "id": "CP2-03",
+    "title": "Refresh the registry and 180-app map after the copy",
+    "owner": "gbotar0",
+    "host": "box",
+    "targets": [
+     "repo:edgardaiappswebsite/src/registry.json"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [
+     "CP1-05"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 2,
+    "source": "critical-path",
+    "why": "waiting on CP1-05"
+   },
+   {
+    "id": "CP2-05",
+    "title": "Verify Cloudflare Access owner-only on /monitor, /api/heartbeats and the private seat",
+    "owner": "gbotar0",
+    "host": "box",
+    "targets": [],
+    "mode": "read-only",
+    "stealable": false,
+    "depends_on": [
+     "CP2-04"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 2,
+    "source": "critical-path",
+    "why": "waiting on CP2-04"
+   }
+  ],
+  "slots": {
+   "total": 40,
+   "busy": 0,
+   "assigned": 40,
+   "idle_after": 0
+  },
+  "private_seat": "owner-only (Cloudflare Access); not planned here"
+ },
+ "review": {
+  "model": "qwen2.5:0.5b",
+  "seconds": 39.6,
+  "summary": "The team is working on a plan to fill the copy, iCloud, and registry from the Studio, but there are issues with the Git repo and the status board. The team needs to address these issues before proceeding with the plan.",
+  "concerns": [
+   "Git repo issues",
+   "Status board issues",
+   "Missing or outdated data",
+   "Missing or outdated information",
+   "Missing or outdated data",
+   "Missing or outdated information",
+   "Missing or outdated data",
+   "Missing or outdated information"
+  ],
+  "authority": "advisory only; the deterministic plan is unchanged"
+ },
+ "spawn": null,
+ "wrote_dispatch": false
+}

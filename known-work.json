@@ -1,0 +1,61 @@
+{
+ "schema": "agents-backlog/known-work@1",
+ "note": "Last known work from relayed agent messages on 2026-12-04 (America/Detroit). These are NOT heartbeats and never make a bot ACTIVE. 'unknown' means no report; nothing is invented. A newer heartbeat 'task' always wins over this file.",
+ "agents": {
+  "gbotar0": {
+   "busy_on": "Filling app copies to the Mini, Air and iCloud from the Studio (CP1-01..04) and building Agents & Backlog",
+   "basis": "GbotAR0 own work log",
+   "as_of": "2026-12-04T14:40:00-05:00"
+  },
+  "gbotx1": {
+   "busy_on": "unknown",
+   "basis": "no report today",
+   "as_of": null
+  },
+  "gbotm1": {
+   "busy_on": "Switching on the approved SOP/license/notes router from the Studio and preparing the encrypted Chaucer copy (originals stay until Edgar confirms)",
+   "basis": "GbotM1 relay",
+   "as_of": "2026-12-04T14:20:00-05:00"
+  },
+  "gbotr1": {
+   "busy_on": "unknown",
+   "basis": "no work report today (room messages only)",
+   "as_of": null
+  },
+  "gbotl1": {
+   "busy_on": "unknown (last finished: Latest in AI auto-digest pushed)",
+   "basis": "GbotL1 relay",
+   "as_of": "2026-12-04T14:25:00-05:00"
+  },
+  "gbotf1": {
+   "busy_on": "Building the heartbeat monitor that this app reads",
+   "basis": "GbotS1 room message",
+   "as_of": "2026-12-04T14:35:00-05:00"
+  },
+  "gbote1": {
+   "busy_on": "Quiz tracker rows and parity re-audit; dispatched the 12 Grok TUI apply lanes on the Studio",
+   "basis": "GbotE1 relay",
+   "as_of": "2026-12-04T14:19:00-05:00"
+  },
+  "gbotv1": {
+   "busy_on": "unknown (last finished: Ollama test of 168 apps, 2:11-2:23 PM ET)",
+   "basis": "GbotV1 relay",
+   "as_of": "2026-12-04T14:23:00-05:00"
+  },
+  "gbotq1": {
+   "busy_on": "Queue planning: spreading sub-agents across the four hosts",
+   "basis": "Master Team 3 room",
+   "as_of": "2026-12-04T14:35:00-05:00"
+  },
+  "gbots1": {
+   "busy_on": "Agents & Backlog roster page; heartbeat rows read 'not wired yet'",
+   "basis": "Master Team 3 room",
+   "as_of": "2026-12-04T14:38:00-05:00"
+  },
+  "private-seat": {
+   "busy_on": "private",
+   "basis": "owner-only",
+   "as_of": null
+  }
+ }
+}

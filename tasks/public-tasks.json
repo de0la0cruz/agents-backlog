@@ -1,0 +1,434 @@
+{
+ "schema": "agents-backlog/tasks@1",
+ "importedAt": "2026-12-04T19:43:52Z",
+ "pointer": {
+  "source": "workspace:v4-rhizome-rooms/src/public-tasks.json",
+  "sha256": "70cfd19cecbb76a2d0d62159a01dc9cfbd9ee813a2bfee8f44dbea3e8417e3f6",
+  "sourceUpdatedAt": "2026-12-03 08:44 ET",
+  "canonical": "GbotAR0 apps/master-task-list/master-task-list.json (GbotAR0 is the single writer)"
+ },
+ "rules": "Public items only: statuses queued / in-progress / for-review; account, credential, payment, hold, personal and private items dropped. Only 'queued' items are dispatchable.",
+ "dropped": {
+  "status": 42,
+  "privacy": 7
+ },
+ "count": 32,
+ "tasks": [
+  {
+   "id": "GM-003",
+   "title": "GAR-78: five-minute auto commit-push hook + cross-device real-time action wiring",
+   "status": "in-progress",
+   "owner": "gbotar0",
+   "priority": 1,
+   "lane": "",
+   "stage": 4,
+   "dispatchable": false,
+   "targets": [
+    "mtl:GM-003"
+   ]
+  },
+  {
+   "id": "GM-011",
+   "title": "Studio GbotAR0 branch diverged from origin/main (reported ahead 2-3, behind 43): clean write-forward sync onto current origin/main, no force",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 2,
+   "lane": "",
+   "stage": 1,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-011"
+   ]
+  },
+  {
+   "id": "GM-034",
+   "title": "AGNG collage video batch (1,001 videos)",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 22,
+   "lane": "P0-f",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-034"
+   ]
+  },
+  {
+   "id": "GM-036",
+   "title": "Spark capsule videos (Daniel voice, paced rate)",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 24,
+   "lane": "P0-f",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-036"
+   ]
+  },
+  {
+   "id": "GM-037",
+   "title": "AGNG engagement posts",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 25,
+   "lane": "P0-f",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-037"
+   ]
+  },
+  {
+   "id": "GM-038",
+   "title": "La Femme Française Episode 1 publishing",
+   "status": "for-review",
+   "owner": "gbotar0",
+   "priority": 26,
+   "lane": "P1",
+   "stage": 3,
+   "dispatchable": false,
+   "targets": [
+    "mtl:GM-038"
+   ]
+  },
+  {
+   "id": "GM-040",
+   "title": "Weekly AI Updates podcast verification",
+   "status": "for-review",
+   "owner": "gbotar0",
+   "priority": 27,
+   "lane": "P1",
+   "stage": 3,
+   "dispatchable": false,
+   "targets": [
+    "mtl:GM-040"
+   ]
+  },
+  {
+   "id": "GM-042",
+   "title": "Mini offload: 07 Gallery (44 GB aphorisms real extras) to Google Drive",
+   "status": "for-review",
+   "owner": "gbotar0",
+   "priority": 29,
+   "lane": "P1",
+   "stage": 1,
+   "dispatchable": false,
+   "targets": [
+    "mtl:GM-042"
+   ]
+  },
+  {
+   "id": "GM-043",
+   "title": "Mini offload: 04 Workbench (36.17 GiB) to Studio archive",
+   "status": "in-progress",
+   "owner": "gbotar0",
+   "priority": 30,
+   "lane": "P1",
+   "stage": 1,
+   "dispatchable": false,
+   "targets": [
+    "mtl:GM-043"
+   ]
+  },
+  {
+   "id": "GM-045",
+   "title": "Mini offload: .agng/aen-production-unpark 4.2 GB",
+   "status": "in-progress",
+   "owner": "gbotar0",
+   "priority": 32,
+   "lane": "P1",
+   "stage": 1,
+   "dispatchable": false,
+   "targets": [
+    "mtl:GM-045"
+   ]
+  },
+  {
+   "id": "GM-046",
+   "title": "70 GB Google Drive offload budget and Fotos - Fam media audit",
+   "status": "in-progress",
+   "owner": "gbotar0",
+   "priority": 33,
+   "lane": "P1",
+   "stage": 1,
+   "dispatchable": false,
+   "targets": [
+    "mtl:GM-046"
+   ]
+  },
+  {
+   "id": "GM-047",
+   "title": "GbotAR0 four-host modular sub-apps and GbotS1/GbotQ1 sync",
+   "status": "in-progress",
+   "owner": "gbotar0",
+   "priority": 34,
+   "lane": "P1",
+   "stage": 1,
+   "dispatchable": false,
+   "targets": [
+    "mtl:GM-047"
+   ]
+  },
+  {
+   "id": "GM-053",
+   "title": "Open-source application on GitHub for peer review and feedback",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 40,
+   "lane": "P2",
+   "stage": 2,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-053"
+   ]
+  },
+  {
+   "id": "GM-054",
+   "title": "Bluesky: 2,000 posts + mutuals rebuild",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 41,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-054"
+   ]
+  },
+  {
+   "id": "GM-055",
+   "title": "Threads: 1,000 posts",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 42,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-055"
+   ]
+  },
+  {
+   "id": "GM-056",
+   "title": "Truth Social: 5,000 posts + 500 follows",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 43,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-056"
+   ]
+  },
+  {
+   "id": "GM-057",
+   "title": "Instagram-to-YouTube: 50 reels",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 44,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-057"
+   ]
+  },
+  {
+   "id": "GM-058",
+   "title": "Poetic voice memos queue",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 45,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-058"
+   ]
+  },
+  {
+   "id": "GM-059",
+   "title": "Michigan marijuana video",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 46,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-059"
+   ]
+  },
+  {
+   "id": "GM-060",
+   "title": "Silence Is My Purity",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 47,
+   "lane": "P2",
+   "stage": 4,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-060"
+   ]
+  },
+  {
+   "id": "GM-061",
+   "title": "Joyful Latin dance video",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 48,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-061"
+   ]
+  },
+  {
+   "id": "GM-062",
+   "title": "Never-arrive spy film",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 49,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-062"
+   ]
+  },
+  {
+   "id": "GM-063",
+   "title": "The Last Second",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 50,
+   "lane": "P2",
+   "stage": 4,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-063"
+   ]
+  },
+  {
+   "id": "GM-064",
+   "title": "Russian apology video",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 51,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-064"
+   ]
+  },
+  {
+   "id": "GM-065",
+   "title": "AI rap video",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 52,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-065"
+   ]
+  },
+  {
+   "id": "GM-066",
+   "title": "Pornotheology-is-dead",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 53,
+   "lane": "P2",
+   "stage": 4,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-066"
+   ]
+  },
+  {
+   "id": "GM-067",
+   "title": "AGNG-Rhizome 100 videos",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 54,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-067"
+   ]
+  },
+  {
+   "id": "GM-068",
+   "title": "Per-platform post lists to iCloud",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 55,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-068"
+   ]
+  },
+  {
+   "id": "GM-069",
+   "title": "AGNG Posting app",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 56,
+   "lane": "P2",
+   "stage": 3,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-069"
+   ]
+  },
+  {
+   "id": "GM-070",
+   "title": "GbotL1 APPLY CLI updates",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 57,
+   "lane": "P2",
+   "stage": 4,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-070"
+   ]
+  },
+  {
+   "id": "GM-071",
+   "title": "MacBook Air catch-up",
+   "status": "queued",
+   "owner": "gbotar0",
+   "priority": 58,
+   "lane": "P2",
+   "stage": 1,
+   "dispatchable": true,
+   "targets": [
+    "mtl:GM-071"
+   ]
+  },
+  {
+   "id": "GM-085",
+   "title": "Mac Studio Chaucer write-forward completion to 5+ GB (GAR-62)",
+   "status": "in-progress",
+   "owner": "gbotar0",
+   "priority": 17,
+   "lane": "",
+   "stage": 1,
+   "dispatchable": false,
+   "targets": [
+    "mtl:GM-085"
+   ]
+  }
+ ]
+}

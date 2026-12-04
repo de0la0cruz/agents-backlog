@@ -1,0 +1,4069 @@
+{
+ "schema": "agents-backlog/public@1",
+ "app": "agents-backlog",
+ "version": "1.0.0",
+ "generatedAt": "2026-12-04T20:01:52Z",
+ "statusWords": "Never GREEN or LIVE. queued, dispatched, running, done, blocked-on-Edgar, asleep, down, not wired yet.",
+ "teams": {
+  "Master Team 1": [
+   "gbotar0",
+   "gbotx1",
+   "gbotm1",
+   "gbotr1",
+   "gbotl1",
+   "gbotf1"
+  ],
+  "Master Team 2": [
+   "gbote1",
+   "gbotv1",
+   "gbotq1",
+   "gbots1",
+   "gbotm1"
+  ],
+  "Master Team 3": [
+   "gbots1",
+   "gbotq1",
+   "gbotr1",
+   "private-seat",
+   "gbotf1"
+  ]
+ },
+ "hosts": [
+  "box",
+  "studio",
+  "mini",
+  "air"
+ ],
+ "hostBudget": {
+  "box": 8,
+  "studio": 26,
+  "mini": 6,
+  "air": 4
+ },
+ "heartbeat": {
+  "schema": "heartbeat-monitor/beats@2",
+  "helper_id": "<agent-slug>--<host>--<n>",
+  "kind": "subagent",
+  "asleep_after_sec": 600,
+  "down_after_sec": 21600,
+  "rule": "down = error or silent > 6 h; asleep = silent > 10 min; never GREEN or LIVE"
+ },
+ "agents": [
+  {
+   "slug": "gbotar0",
+   "code": "GbotAR0",
+   "name": "GbotAR0 · Relay",
+   "private": false,
+   "rooms": [
+    "Master Team 1"
+   ],
+   "home_host": "studio",
+   "lane": "hub (relay for all three rooms)",
+   "repo": "de0la0cruz/GbotAR0",
+   "write_mode": "own-lane",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 3,
+    "mini": 0,
+    "box": 1,
+    "air": 0
+   },
+   "helpers": {
+    "box": [
+     {
+      "slot": "gbotar0--box--1",
+      "status": "not wired yet"
+     }
+    ],
+    "studio": [
+     {
+      "slot": "gbotar0--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotar0--studio--2",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotar0--studio--3",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gbotx1",
+   "code": "GbotX1",
+   "name": "GbotX1 · Pornotheologist",
+   "private": false,
+   "rooms": [
+    "Master Team 1"
+   ],
+   "home_host": "studio",
+   "lane": "social / X",
+   "repo": "de0la0cruz/gbotx1-pornotheologist",
+   "write_mode": "own-lane",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 0,
+    "air": 1
+   },
+   "helpers": {
+    "studio": [
+     {
+      "slot": "gbotx1--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotx1--studio--2",
+      "status": "not wired yet"
+     }
+    ],
+    "mini": [
+     {
+      "slot": "gbotx1--mini--1",
+      "status": "not wired yet"
+     }
+    ],
+    "air": [
+     {
+      "slot": "gbotx1--air--1",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gbotm1",
+   "code": "GbotM1",
+   "name": "GbotM1 · AGNG2",
+   "private": false,
+   "rooms": [
+    "Master Team 1",
+    "Master Team 2"
+   ],
+   "home_host": "studio",
+   "lane": "AGNG2 maintainer",
+   "repo": "de0la0cruz/agng2-maintainer",
+   "write_mode": "own-lane",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 0,
+    "air": 1
+   },
+   "helpers": {
+    "studio": [
+     {
+      "slot": "gbotm1--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotm1--studio--2",
+      "status": "not wired yet"
+     }
+    ],
+    "mini": [
+     {
+      "slot": "gbotm1--mini--1",
+      "status": "not wired yet"
+     }
+    ],
+    "air": [
+     {
+      "slot": "gbotm1--air--1",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gbotr1",
+   "code": "GbotR1",
+   "name": "GbotR1 · REGEX",
+   "private": false,
+   "rooms": [
+    "Master Team 1",
+    "Master Team 3"
+   ],
+   "home_host": "studio",
+   "lane": "corpus custodian",
+   "repo": "de0la0cruz/regex-bot",
+   "write_mode": "own-lane",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 1,
+    "air": 0
+   },
+   "helpers": {
+    "box": [
+     {
+      "slot": "gbotr1--box--1",
+      "status": "not wired yet"
+     }
+    ],
+    "studio": [
+     {
+      "slot": "gbotr1--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotr1--studio--2",
+      "status": "not wired yet"
+     }
+    ],
+    "mini": [
+     {
+      "slot": "gbotr1--mini--1",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gbotl1",
+   "code": "GbotL1",
+   "name": "GbotL1 · Latest",
+   "private": false,
+   "rooms": [
+    "Master Team 1"
+   ],
+   "home_host": "box",
+   "lane": "primary-source tracker",
+   "repo": "de0la0cruz/latest-in-ai",
+   "write_mode": "own-lane",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 2,
+    "mini": 0,
+    "box": 2,
+    "air": 0
+   },
+   "helpers": {
+    "box": [
+     {
+      "slot": "gbotl1--box--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotl1--box--2",
+      "status": "not wired yet"
+     }
+    ],
+    "studio": [
+     {
+      "slot": "gbotl1--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotl1--studio--2",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gbotf1",
+   "code": "GbotF1",
+   "name": "GbotF1 · Fotos",
+   "private": false,
+   "rooms": [
+    "Master Team 1",
+    "Master Team 3"
+   ],
+   "home_host": "studio",
+   "lane": "family photo sends",
+   "repo": "de0la0cruz/fotos-fam",
+   "write_mode": "own-lane",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 0,
+    "air": 1
+   },
+   "helpers": {
+    "studio": [
+     {
+      "slot": "gbotf1--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotf1--studio--2",
+      "status": "not wired yet"
+     }
+    ],
+    "mini": [
+     {
+      "slot": "gbotf1--mini--1",
+      "status": "not wired yet"
+     }
+    ],
+    "air": [
+     {
+      "slot": "gbotf1--air--1",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gbote1",
+   "code": "GbotE1",
+   "name": "GbotE1 · Email",
+   "private": false,
+   "rooms": [
+    "Master Team 2"
+   ],
+   "home_host": "studio",
+   "lane": "email and calendar",
+   "repo": "de0la0cruz/email-calendar-ops",
+   "write_mode": "own-lane",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 1,
+    "air": 0
+   },
+   "helpers": {
+    "box": [
+     {
+      "slot": "gbote1--box--1",
+      "status": "not wired yet"
+     }
+    ],
+    "studio": [
+     {
+      "slot": "gbote1--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbote1--studio--2",
+      "status": "not wired yet"
+     }
+    ],
+    "mini": [
+     {
+      "slot": "gbote1--mini--1",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gbotv1",
+   "code": "GbotV1",
+   "name": "GbotV1 · Voice",
+   "private": false,
+   "rooms": [
+    "Master Team 2"
+   ],
+   "home_host": "studio",
+   "lane": "voice-memo posting",
+   "repo": "de0la0cruz/voice-memo-bot",
+   "write_mode": "own-lane",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 2,
+    "mini": 1,
+    "box": 0,
+    "air": 1
+   },
+   "helpers": {
+    "studio": [
+     {
+      "slot": "gbotv1--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotv1--studio--2",
+      "status": "not wired yet"
+     }
+    ],
+    "mini": [
+     {
+      "slot": "gbotv1--mini--1",
+      "status": "not wired yet"
+     }
+    ],
+    "air": [
+     {
+      "slot": "gbotv1--air--1",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gbotq1",
+   "code": "GbotQ1",
+   "name": "GbotQ1 · Queue",
+   "private": false,
+   "rooms": [
+    "Master Team 2",
+    "Master Team 3"
+   ],
+   "home_host": "box",
+   "lane": "queue planner (read-only)",
+   "repo": "de0la0cruz/gbotq1-queue-manager",
+   "write_mode": "read-only",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 3,
+    "mini": 0,
+    "box": 1,
+    "air": 0
+   },
+   "helpers": {
+    "box": [
+     {
+      "slot": "gbotq1--box--1",
+      "status": "not wired yet"
+     }
+    ],
+    "studio": [
+     {
+      "slot": "gbotq1--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotq1--studio--2",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbotq1--studio--3",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gbots1",
+   "code": "GbotS1",
+   "name": "GbotS1 · Status",
+   "private": false,
+   "rooms": [
+    "Master Team 2",
+    "Master Team 3"
+   ],
+   "home_host": "box",
+   "lane": "status observer (read-only)",
+   "repo": "de0la0cruz/gbots1-status-monitor",
+   "write_mode": "read-only",
+   "status": "not wired yet",
+   "slots": {
+    "studio": 2,
+    "mini": 0,
+    "box": 2,
+    "air": 0
+   },
+   "helpers": {
+    "box": [
+     {
+      "slot": "gbots1--box--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbots1--box--2",
+      "status": "not wired yet"
+     }
+    ],
+    "studio": [
+     {
+      "slot": "gbots1--studio--1",
+      "status": "not wired yet"
+     },
+     {
+      "slot": "gbots1--studio--2",
+      "status": "not wired yet"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "private-seat",
+   "name": "private seat",
+   "private": true,
+   "rooms": [
+    "Master Team 3"
+   ],
+   "home_host": "studio",
+   "mirrors": [
+    "mini",
+    "air",
+    "box"
+   ],
+   "access": "owner-only (Cloudflare Access)",
+   "status": "private",
+   "slots_total": 4
+  }
+ ],
+ "criticalPath": {
+  "authority": "Edgar's priority order (2026-12-03 9:50 PM ET, restated 2026-12-04): 1 copy all apps into Edgar's AI Applications on all hosts and iCloud with zero deletions; 2 the website, 180-app map, registry and /topology; 3 posting, with voice-memo catch-up lowest.",
+  "rules": [
+   "Zero deletions, write-forward only; originals removed only after verification and Edgar's own say-so.",
+   "Single writer per folder: two items whose targets overlap on the same host never run at the same time (SOP-WorkStealing).",
+   "A gated item is shown as blocked-on-Edgar and is never dispatched until the gate is cleared in this file by GbotAR0.",
+   "Mini keeps 5 GB free; big binaries (Chaucer and 20 GB+ folders) stay off the Mini and Air, which get a POINTER.md instead.",
+   "Status words: queued, dispatched, running, done, blocked-on-Edgar, asleep, down. Never GREEN or LIVE."
+  ],
+  "stages": [
+   {
+    "stage": 1,
+    "title": "Copy every app into Edgar's AI Applications on all hosts and iCloud (zero deletions)",
+    "items": [
+     {
+      "id": "CP1-01",
+      "title": "Fill the Mini copy from the Studio (no big binaries; POINTER.md for them); keep 5 GB free",
+      "owner": "gbotar0",
+      "host": "mini",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP1-02",
+      "title": "Fill the Air copy from the Studio (no big binaries; POINTER.md for them)",
+      "owner": "gbotar0",
+      "host": "air",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP1-03",
+      "title": "Fill the iCloud copy from the Studio, including the full Chaucer copy",
+      "owner": "gbotar0",
+      "host": "studio",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP1-04",
+      "title": "Fill the box copy (apps/ mirror) from the Studio",
+      "owner": "gbotar0",
+      "host": "box",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP1-05",
+      "title": "Re-audit parity per host: whole apps complete out of the manifest",
+      "owner": "gbote1",
+      "host": "box",
+      "mode": "read-only",
+      "gate": null,
+      "depends_on": [
+       "CP1-01",
+       "CP1-02",
+       "CP1-03",
+       "CP1-04"
+      ],
+      "status": "open"
+     },
+     {
+      "id": "CP1-06",
+      "title": "Align measurement with GbotE1 (same folders, same manifest) and update the status board",
+      "owner": "gbots1",
+      "host": "box",
+      "mode": "read-only",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP1-07",
+      "title": "Merge the two iCloud application folders into one Edgar's AI Applications folder (copy-in, M1's folder excluded)",
+      "owner": "gbotar0",
+      "host": "studio",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [
+       "CP1-03"
+      ],
+      "status": "open"
+     },
+     {
+      "id": "CP1-08",
+      "title": "Scan the Studio desktop and iCloud for new playable app folders and list them for intake",
+      "owner": "gbotq1",
+      "host": "studio",
+      "mode": "read-only",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP1-09",
+      "title": "Set up an on-demand pull path (SSH) from the Mini and Air to the Studio for big files",
+      "owner": "gbotar0",
+      "host": "studio",
+      "mode": "write",
+      "gate": "Edgar confirms the SSH path in his 1:1",
+      "depends_on": [],
+      "status": "open"
+     }
+    ]
+   },
+   {
+    "stage": 2,
+    "title": "Website, 180-app map, registry and /topology",
+    "items": [
+     {
+      "id": "CP2-01",
+      "title": "Review and merge GbotV1's v4 rhizome rooms branch",
+      "owner": "gbotar0",
+      "host": "box",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP2-02",
+      "title": "Merge the /agents page (this app's mirror) into the website",
+      "owner": "gbotar0",
+      "host": "box",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [
+       "CP2-01"
+      ],
+      "status": "open"
+     },
+     {
+      "id": "CP2-03",
+      "title": "Refresh the registry and 180-app map after the copy",
+      "owner": "gbotar0",
+      "host": "box",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [
+       "CP1-05"
+      ],
+      "status": "open"
+     },
+     {
+      "id": "CP2-04",
+      "title": "Deploy edgaraiapps.com",
+      "owner": "gbotar0",
+      "host": "box",
+      "mode": "write",
+      "gate": "Edgar's Cloudflare sign-in in his 1:1",
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP2-05",
+      "title": "Verify Cloudflare Access owner-only on /monitor, /api/heartbeats and the private seat",
+      "owner": "gbotar0",
+      "host": "box",
+      "mode": "read-only",
+      "gate": null,
+      "depends_on": [
+       "CP2-04"
+      ],
+      "status": "open"
+     },
+     {
+      "id": "CP2-06",
+      "title": "Wire heartbeat v2 for every agent and helper (beats@2, <agent>--<host>--<n>)",
+      "owner": "gbotf1",
+      "host": "studio",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     }
+    ]
+   },
+   {
+    "stage": 3,
+    "title": "Posting (voice-memo catch-up lowest)",
+    "items": [
+     {
+      "id": "CP3-01",
+      "title": "Latest in AI digest (approved auto-digest)",
+      "owner": "gbotl1",
+      "host": "box",
+      "mode": "write",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP3-02",
+      "title": "Prepare X post drafts for review (no posting without Edgar)",
+      "owner": "gbotx1",
+      "host": "studio",
+      "mode": "draft-only",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     },
+     {
+      "id": "CP3-03",
+      "title": "Voice memo catch-up drafts (lowest priority; no posting without Edgar)",
+      "owner": "gbotv1",
+      "host": "studio",
+      "mode": "draft-only",
+      "gate": null,
+      "depends_on": [],
+      "status": "open"
+     }
+    ]
+   }
+  ]
+ },
+ "plan": {
+  "assignments": [
+   {
+    "slot": "gbotar0--studio--1",
+    "agent": "gbotar0",
+    "host": "studio",
+    "item_id": "CP1-01",
+    "title": "Fill the Mini copy from the Studio (no big binaries; POINTER.md for them); keep 5 GB free",
+    "stage": 1,
+    "mode": "write",
+    "targets": [
+     "mini:~/Edgar's AI Applications"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotar0--studio--2",
+    "agent": "gbotar0",
+    "host": "studio",
+    "item_id": "CP1-02",
+    "title": "Fill the Air copy from the Studio (no big binaries; POINTER.md for them)",
+    "stage": 1,
+    "mode": "write",
+    "targets": [
+     "air:~/Edgar's AI Applications"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotar0--studio--3",
+    "agent": "gbotar0",
+    "host": "studio",
+    "item_id": "CP1-03",
+    "title": "Fill the iCloud copy from the Studio, including the full Chaucer copy",
+    "stage": 1,
+    "mode": "write",
+    "targets": [
+     "icloud:Edgar's AI Applications"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotar0--box--1",
+    "agent": "gbotar0",
+    "host": "box",
+    "item_id": "CP1-04",
+    "title": "Fill the box copy (apps/ mirror) from the Studio",
+    "stage": 1,
+    "mode": "write",
+    "targets": [
+     "box:/workspace/edgars-ai-applications/apps"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbots1--box--1",
+    "agent": "gbots1",
+    "host": "box",
+    "item_id": "CP1-06",
+    "title": "Align measurement with GbotE1 (same folders, same manifest) and update the status board",
+    "stage": 1,
+    "mode": "read-only",
+    "targets": [],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotq1--studio--1",
+    "agent": "gbotq1",
+    "host": "studio",
+    "item_id": "CP1-08",
+    "title": "Scan the Studio desktop and iCloud for new playable app folders and list them for intake",
+    "stage": 1,
+    "mode": "read-only",
+    "targets": [],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotf1--studio--1",
+    "agent": "gbotf1",
+    "host": "studio",
+    "item_id": "CP2-06",
+    "title": "Wire heartbeat v2 for every agent and helper (beats@2, <agent>--<host>--<n>)",
+    "stage": 2,
+    "mode": "write",
+    "targets": [
+     "repo:fotos-fam/heartbeat"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotl1--box--1",
+    "agent": "gbotl1",
+    "host": "box",
+    "item_id": "CP3-01",
+    "title": "Latest in AI digest (approved auto-digest)",
+    "stage": 3,
+    "mode": "write",
+    "targets": [
+     "repo:latest-in-ai"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotx1--studio--1",
+    "agent": "gbotx1",
+    "host": "studio",
+    "item_id": "CP3-02",
+    "title": "Prepare X post drafts for review (no posting without Edgar)",
+    "stage": 3,
+    "mode": "draft-only",
+    "targets": [
+     "repo:gbotx1-pornotheologist/drafts"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotv1--studio--1",
+    "agent": "gbotv1",
+    "host": "studio",
+    "item_id": "CP3-03",
+    "title": "Voice memo catch-up drafts (lowest priority; no posting without Edgar)",
+    "stage": 3,
+    "mode": "draft-only",
+    "targets": [
+     "repo:voice-memo-bot/drafts"
+    ],
+    "source": "critical-path",
+    "why": "owner lane"
+   },
+   {
+    "slot": "gbotx1--studio--2",
+    "agent": "gbotx1",
+    "host": "studio",
+    "item_id": "UP-hb:gbotx1:studio",
+    "title": "Send heartbeat v2 beats for GbotX1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:gbotx1-pornotheologist/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotx1--mini--1",
+    "agent": "gbotx1",
+    "host": "mini",
+    "item_id": "UP-hb:gbotx1:mini",
+    "title": "Send heartbeat v2 beats for GbotX1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:gbotx1-pornotheologist/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotx1--air--1",
+    "agent": "gbotx1",
+    "host": "air",
+    "item_id": "UP-hb:gbotx1:air",
+    "title": "Send heartbeat v2 beats for GbotX1 helpers on air",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:gbotx1-pornotheologist/heartbeat@air"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotm1--studio--1",
+    "agent": "gbotm1",
+    "host": "studio",
+    "item_id": "UP-hb:gbotm1:studio",
+    "title": "Send heartbeat v2 beats for GbotM1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:agng2-maintainer/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotm1--studio--2",
+    "agent": "gbotm1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotm1:studio",
+    "title": "Check GbotM1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotm1--mini--1",
+    "agent": "gbotm1",
+    "host": "mini",
+    "item_id": "UP-hb:gbotm1:mini",
+    "title": "Send heartbeat v2 beats for GbotM1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:agng2-maintainer/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotm1--air--1",
+    "agent": "gbotm1",
+    "host": "air",
+    "item_id": "UP-hb:gbotm1:air",
+    "title": "Send heartbeat v2 beats for GbotM1 helpers on air",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:agng2-maintainer/heartbeat@air"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotr1--box--1",
+    "agent": "gbotr1",
+    "host": "box",
+    "item_id": "UP-hb:gbotr1:box",
+    "title": "Send heartbeat v2 beats for GbotR1 helpers on box",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:regex-bot/heartbeat@box"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotr1--studio--1",
+    "agent": "gbotr1",
+    "host": "studio",
+    "item_id": "UP-hb:gbotr1:studio",
+    "title": "Send heartbeat v2 beats for GbotR1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:regex-bot/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotr1--studio--2",
+    "agent": "gbotr1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotr1:studio",
+    "title": "Check GbotR1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotr1--mini--1",
+    "agent": "gbotr1",
+    "host": "mini",
+    "item_id": "UP-hb:gbotr1:mini",
+    "title": "Send heartbeat v2 beats for GbotR1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:regex-bot/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotl1--box--2",
+    "agent": "gbotl1",
+    "host": "box",
+    "item_id": "UP-parity:gbotl1:box",
+    "title": "Check GbotL1's own app copy on box against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotl1--studio--1",
+    "agent": "gbotl1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotl1:studio",
+    "title": "Check GbotL1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotl1--studio--2",
+    "agent": "gbotl1",
+    "host": "studio",
+    "item_id": "UP-tests:gbotl1:studio",
+    "title": "Run GbotL1's app tests and Ollama status play on studio (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotf1--studio--2",
+    "agent": "gbotf1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotf1:studio",
+    "title": "Check GbotF1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotf1--mini--1",
+    "agent": "gbotf1",
+    "host": "mini",
+    "item_id": "UP-parity:gbotf1:mini",
+    "title": "Check GbotF1's own app copy on mini against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotf1--air--1",
+    "agent": "gbotf1",
+    "host": "air",
+    "item_id": "UP-parity:gbotf1:air",
+    "title": "Check GbotF1's own app copy on air against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbote1--box--1",
+    "agent": "gbote1",
+    "host": "box",
+    "item_id": "UP-hb:gbote1:box",
+    "title": "Send heartbeat v2 beats for GbotE1 helpers on box",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:email-calendar-ops/heartbeat@box"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbote1--studio--1",
+    "agent": "gbote1",
+    "host": "studio",
+    "item_id": "UP-hb:gbote1:studio",
+    "title": "Send heartbeat v2 beats for GbotE1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:email-calendar-ops/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbote1--studio--2",
+    "agent": "gbote1",
+    "host": "studio",
+    "item_id": "UP-parity:gbote1:studio",
+    "title": "Check GbotE1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbote1--mini--1",
+    "agent": "gbote1",
+    "host": "mini",
+    "item_id": "UP-hb:gbote1:mini",
+    "title": "Send heartbeat v2 beats for GbotE1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:email-calendar-ops/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotv1--studio--2",
+    "agent": "gbotv1",
+    "host": "studio",
+    "item_id": "UP-hb:gbotv1:studio",
+    "title": "Send heartbeat v2 beats for GbotV1 helpers on studio",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:voice-memo-bot/heartbeat@studio"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotv1--mini--1",
+    "agent": "gbotv1",
+    "host": "mini",
+    "item_id": "UP-hb:gbotv1:mini",
+    "title": "Send heartbeat v2 beats for GbotV1 helpers on mini",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:voice-memo-bot/heartbeat@mini"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotv1--air--1",
+    "agent": "gbotv1",
+    "host": "air",
+    "item_id": "UP-hb:gbotv1:air",
+    "title": "Send heartbeat v2 beats for GbotV1 helpers on air",
+    "stage": "upkeep",
+    "mode": "own-lane",
+    "targets": [
+     "repo:voice-memo-bot/heartbeat@air"
+    ],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotq1--box--1",
+    "agent": "gbotq1",
+    "host": "box",
+    "item_id": "UP-parity:gbotq1:box",
+    "title": "Check GbotQ1's own app copy on box against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotq1--studio--2",
+    "agent": "gbotq1",
+    "host": "studio",
+    "item_id": "UP-parity:gbotq1:studio",
+    "title": "Check GbotQ1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbotq1--studio--3",
+    "agent": "gbotq1",
+    "host": "studio",
+    "item_id": "UP-tests:gbotq1:studio",
+    "title": "Run GbotQ1's app tests and Ollama status play on studio (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbots1--box--2",
+    "agent": "gbots1",
+    "host": "box",
+    "item_id": "UP-parity:gbots1:box",
+    "title": "Check GbotS1's own app copy on box against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbots1--studio--1",
+    "agent": "gbots1",
+    "host": "studio",
+    "item_id": "UP-parity:gbots1:studio",
+    "title": "Check GbotS1's own app copy on studio against the Studio source (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   },
+   {
+    "slot": "gbots1--studio--2",
+    "agent": "gbots1",
+    "host": "studio",
+    "item_id": "UP-tests:gbots1:studio",
+    "title": "Run GbotS1's app tests and Ollama status play on studio (read-only)",
+    "stage": "upkeep",
+    "mode": "read-only",
+    "targets": [],
+    "source": "per-agent-fill",
+    "why": "idle slot upkeep (own lane)"
+   }
+  ],
+  "blocked": [
+   {
+    "id": "CP1-09",
+    "title": "Set up an on-demand pull path (SSH) from the Mini and Air to the Studio for big files",
+    "owner": "gbotar0",
+    "host": "studio",
+    "targets": [
+     "studio:~/.ssh-pull-notes"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [],
+    "gate": "Edgar confirms the SSH path in his 1:1",
+    "status": "open",
+    "stage": 1,
+    "source": "critical-path",
+    "why": "blocked-on-Edgar: Edgar confirms the SSH path in his 1:1"
+   },
+   {
+    "id": "CP2-04",
+    "title": "Deploy edgaraiapps.com",
+    "owner": "gbotar0",
+    "host": "box",
+    "targets": [
+     "repo:edgardaiappswebsite"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [],
+    "gate": "Edgar's Cloudflare sign-in in his 1:1",
+    "status": "open",
+    "stage": 2,
+    "source": "critical-path",
+    "why": "blocked-on-Edgar: Edgar's Cloudflare sign-in in his 1:1"
+   }
+  ],
+  "waiting": [
+   {
+    "id": "CP1-05",
+    "title": "Re-audit parity per host: whole apps complete out of the manifest",
+    "owner": "gbote1",
+    "host": "box",
+    "targets": [],
+    "mode": "read-only",
+    "stealable": false,
+    "depends_on": [
+     "CP1-01",
+     "CP1-02",
+     "CP1-03",
+     "CP1-04"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 1,
+    "source": "critical-path",
+    "why": "waiting on CP1-01, CP1-02, CP1-03, CP1-04"
+   },
+   {
+    "id": "CP1-07",
+    "title": "Merge the two iCloud application folders into one Edgar's AI Applications folder (copy-in, M1's folder excluded)",
+    "owner": "gbotar0",
+    "host": "studio",
+    "targets": [
+     "icloud:Edgar's AI Applications"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [
+     "CP1-03"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 1,
+    "source": "critical-path",
+    "why": "waiting on CP1-03"
+   },
+   {
+    "id": "CP2-02",
+    "title": "Merge the /agents page (this app's mirror) into the website",
+    "owner": "gbotar0",
+    "host": "box",
+    "targets": [
+     "repo:edgardaiappswebsite"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [
+     "CP2-01"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 2,
+    "source": "critical-path",
+    "why": "waiting on CP2-01"
+   },
+   {
+    "id": "CP2-03",
+    "title": "Refresh the registry and 180-app map after the copy",
+    "owner": "gbotar0",
+    "host": "box",
+    "targets": [
+     "repo:edgardaiappswebsite/src/registry.json"
+    ],
+    "mode": "write",
+    "stealable": false,
+    "depends_on": [
+     "CP1-05"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 2,
+    "source": "critical-path",
+    "why": "waiting on CP1-05"
+   },
+   {
+    "id": "CP2-05",
+    "title": "Verify Cloudflare Access owner-only on /monitor, /api/heartbeats and the private seat",
+    "owner": "gbotar0",
+    "host": "box",
+    "targets": [],
+    "mode": "read-only",
+    "stealable": false,
+    "depends_on": [
+     "CP2-04"
+    ],
+    "gate": null,
+    "status": "open",
+    "stage": 2,
+    "source": "critical-path",
+    "why": "waiting on CP2-04"
+   }
+  ],
+  "deferred": 24,
+  "slots": {
+   "total": 40,
+   "busy": 0,
+   "assigned": 40,
+   "idle_after": 0
+  }
+ },
+ "dispatch": [],
+ "tasks": {
+  "count": 32,
+  "pointer": {
+   "source": "workspace:v4-rhizome-rooms/src/public-tasks.json",
+   "sha256": "70cfd19cecbb76a2d0d62159a01dc9cfbd9ee813a2bfee8f44dbea3e8417e3f6",
+   "sourceUpdatedAt": "2026-12-03 08:44 ET",
+   "canonical": "GbotAR0 apps/master-task-list/master-task-list.json (GbotAR0 is the single writer)"
+  },
+  "byStatus": {
+   "in-progress": 6,
+   "queued": 23,
+   "for-review": 3
+  }
+ },
+ "q1": {
+  "found": true,
+  "pointer": {
+   "source": "workspace:GbotAR0/apps/gbotq1-queue-manager/QUEUE_STATE.md",
+   "sha256": "c4dd19367f9c6cd5b2e38f2e616668d5941a4138b041cc9db7ab3410b3110fe0",
+   "mtime": "2026-12-04T18:58:09.593630+00:00"
+  },
+  "rows": [
+   {
+    "id": "GAR-47",
+    "title": "Four-Host Maximization SOP + modular themed sub-apps + Apps Directory Page",
+    "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+   },
+   {
+    "id": "GAR-46",
+    "title": "Standing Git-Tree rule appended to SOPs + GbotAR0 git tree init/push",
+    "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+   },
+   {
+    "id": "GAR-43",
+    "title": "Priority 3 four-host GbotAR0 replication",
+    "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+   },
+   {
+    "id": "GAR-44",
+    "title": "Lane D 4-host disk audit / cleanup sweep",
+    "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+   },
+   {
+    "id": "GAR-40",
+    "title": "Publishing split + both Desktop symlinks re-pointed and verified",
+    "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+   },
+   {
+    "id": "GAR-42",
+    "title": "Recency-weighted chat archive, SHA-256 verified, 31,830 B",
+    "section": "Completed (4 per 9:20/9:21 update, plus earlier completions)"
+   },
+   {
+    "id": "GAR-45",
+    "title": "Lane E · Podcast Weekly AI Updates verification",
+    "section": "For Review — awaiting Edgar (3)"
+   },
+   {
+    "id": "GAR-37",
+    "title": "Lane A · Gallery 44 GB `aphorisms real extras` Drive upload",
+    "section": "For Review — awaiting Edgar (3)"
+   },
+   {
+    "id": "GAR-50",
+    "title": "`edgardelacruz.com` + AGNG site pages update",
+    "section": "For Review — awaiting Edgar (3)"
+   },
+   {
+    "id": "GAR-38",
+    "title": "Lane B · stream `04 Workbench` 36.17 GiB Mini → Studio archive",
+    "section": "Active (5)"
+   },
+   {
+    "id": "GAR-49",
+    "title": "`.agng/aen-production-unpark` 4.2 GB zip → Studio → Drive",
+    "section": "Active (5)"
+   },
+   {
+    "id": "GAR-51",
+    "title": "Stage 2 · SOP-GitArchitecture.md + 5-SOP byte-identical sync across Mini, Studio, Air, Box",
+    "section": "Active (5)"
+   }
+  ]
+ },
+ "roster": {
+  "canonical": "11 bots (supersedes the earlier 24-seat roster)",
+  "counts": {
+   "bots": 11,
+   "helper_slots": 44,
+   "ACTIVE": 0,
+   "PENDING": 10,
+   "OFFLINE": 0,
+   "helpers_ACTIVE": 0,
+   "helpers_PENDING": 40,
+   "helpers_OFFLINE": 0
+  },
+  "bots": [
+   {
+    "slug": "gbotar0",
+    "name": "GbotAR0 · Relay",
+    "private": false,
+    "home_host": "studio",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "Filling app copies to the Mini, Air and iCloud from the Studio (CP1-01..04) and building Agents & Backlog",
+    "busy_basis": "GbotAR0 own work log",
+    "busy_as_of": "2026-12-04T14:40:00-05:00",
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-57",
+     "category": 1,
+     "title": "Grok TUI lane 01 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "helpers": [
+     {
+      "slot": "gbotar0--box--1",
+      "host": "box",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotar0--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotar0--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotar0--studio--3",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "gbotx1",
+    "name": "GbotX1 · Pornotheologist",
+    "private": false,
+    "home_host": "studio",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "unknown",
+    "busy_basis": "no report today",
+    "busy_as_of": null,
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-58",
+     "category": 1,
+     "title": "Grok TUI lane 02 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "helpers": [
+     {
+      "slot": "gbotx1--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotx1--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotx1--mini--1",
+      "host": "mini",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotx1--air--1",
+      "host": "air",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "gbotm1",
+    "name": "GbotM1 · AGNG2",
+    "private": false,
+    "home_host": "studio",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "Switching on the approved SOP/license/notes router from the Studio and preparing the encrypted Chaucer copy (originals stay until Edgar confirms)",
+    "busy_basis": "GbotM1 relay",
+    "busy_as_of": "2026-12-04T14:20:00-05:00",
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-59",
+     "category": 1,
+     "title": "Grok TUI lane 03 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "helpers": [
+     {
+      "slot": "gbotm1--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotm1--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotm1--mini--1",
+      "host": "mini",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotm1--air--1",
+      "host": "air",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "gbotr1",
+    "name": "GbotR1 · REGEX",
+    "private": false,
+    "home_host": "studio",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "unknown",
+    "busy_basis": "no work report today (room messages only)",
+    "busy_as_of": null,
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-60",
+     "category": 1,
+     "title": "Grok TUI lane 04 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "helpers": [
+     {
+      "slot": "gbotr1--box--1",
+      "host": "box",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotr1--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotr1--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotr1--mini--1",
+      "host": "mini",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "gbotl1",
+    "name": "GbotL1 · Latest",
+    "private": false,
+    "home_host": "box",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "unknown (last finished: Latest in AI auto-digest pushed)",
+    "busy_basis": "GbotL1 relay",
+    "busy_as_of": "2026-12-04T14:25:00-05:00",
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-61",
+     "category": 1,
+     "title": "Grok TUI lane 05 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "helpers": [
+     {
+      "slot": "gbotl1--box--1",
+      "host": "box",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotl1--box--2",
+      "host": "box",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotl1--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotl1--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "gbotf1",
+    "name": "GbotF1 · Fotos",
+    "private": false,
+    "home_host": "studio",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "Building the heartbeat monitor that this app reads",
+    "busy_basis": "GbotS1 room message",
+    "busy_as_of": "2026-12-04T14:35:00-05:00",
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-62",
+     "category": 1,
+     "title": "Grok TUI lane 06 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "helpers": [
+     {
+      "slot": "gbotf1--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotf1--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotf1--mini--1",
+      "host": "mini",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotf1--air--1",
+      "host": "air",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "gbote1",
+    "name": "GbotE1 · Email",
+    "private": false,
+    "home_host": "studio",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "Quiz tracker rows and parity re-audit; dispatched the 12 Grok TUI apply lanes on the Studio",
+    "busy_basis": "GbotE1 relay",
+    "busy_as_of": "2026-12-04T14:19:00-05:00",
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-56",
+     "category": 2,
+     "title": "Actionable emails 2026-12-04",
+     "mode": "act",
+     "why": "owner lane (priority 2)"
+    },
+    "helpers": [
+     {
+      "slot": "gbote1--box--1",
+      "host": "box",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbote1--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbote1--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbote1--mini--1",
+      "host": "mini",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "gbotv1",
+    "name": "GbotV1 · Voice",
+    "private": false,
+    "home_host": "studio",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "unknown (last finished: Ollama test of 168 apps, 2:11-2:23 PM ET)",
+    "busy_basis": "GbotV1 relay",
+    "busy_as_of": "2026-12-04T14:23:00-05:00",
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-34",
+     "category": 4,
+     "title": "Poetic voice memos queue",
+     "mode": "act",
+     "why": "owner lane (priority 4)"
+    },
+    "helpers": [
+     {
+      "slot": "gbotv1--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotv1--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotv1--mini--1",
+      "host": "mini",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotv1--air--1",
+      "host": "air",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "gbotq1",
+    "name": "GbotQ1 · Queue",
+    "private": false,
+    "home_host": "box",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "Queue planning: spreading sub-agents across the four hosts",
+    "busy_basis": "Master Team 3 room",
+    "busy_as_of": "2026-12-04T14:35:00-05:00",
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-63",
+     "category": 1,
+     "title": "Grok TUI lane 07 on the Studio: oversee and move forward",
+     "mode": "oversee (read-only: watch the lane, report stalls to GbotAR0)",
+     "why": "priority 1"
+    },
+    "helpers": [
+     {
+      "slot": "gbotq1--box--1",
+      "host": "box",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotq1--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotq1--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbotq1--studio--3",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "gbots1",
+    "name": "GbotS1 · Status",
+    "private": false,
+    "home_host": "box",
+    "state": "PENDING",
+    "detail": "not wired yet",
+    "busy_on": "Agents & Backlog roster page; heartbeat rows read 'not wired yet'",
+    "busy_basis": "Master Team 3 room",
+    "busy_as_of": "2026-12-04T14:38:00-05:00",
+    "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+    "assignment": {
+     "task_id": "MTL-64",
+     "category": 1,
+     "title": "Grok TUI lane 08 on the Studio: oversee and move forward",
+     "mode": "oversee (read-only: watch the lane, report stalls to GbotAR0)",
+     "why": "priority 1"
+    },
+    "helpers": [
+     {
+      "slot": "gbots1--box--1",
+      "host": "box",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbots1--box--2",
+      "host": "box",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbots1--studio--1",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     },
+     {
+      "slot": "gbots1--studio--2",
+      "host": "studio",
+      "state": "PENDING",
+      "detail": "not wired yet",
+      "impact": "No heartbeat yet: its work can't be confirmed, so the plan treats the slot as free and waits for a first beat or a manual done.",
+      "busy_on": "unknown (no heartbeat)"
+     }
+    ]
+   },
+   {
+    "slug": "private-seat",
+    "name": "private seat",
+    "private": true,
+    "state": "private",
+    "busy_on": "private",
+    "impact": "Owner-only behind Cloudflare Access; not shown here.",
+    "helpers": [],
+    "assignment": null
+   }
+  ],
+  "assignments": {
+   "by_agent": {
+    "gbote1": {
+     "task_id": "MTL-56",
+     "category": 2,
+     "title": "Actionable emails 2026-12-04",
+     "mode": "act",
+     "why": "owner lane (priority 2)"
+    },
+    "gbotv1": {
+     "task_id": "MTL-34",
+     "category": 4,
+     "title": "Poetic voice memos queue",
+     "mode": "act",
+     "why": "owner lane (priority 4)"
+    },
+    "gbotar0": {
+     "task_id": "MTL-57",
+     "category": 1,
+     "title": "Grok TUI lane 01 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "gbotx1": {
+     "task_id": "MTL-58",
+     "category": 1,
+     "title": "Grok TUI lane 02 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "gbotm1": {
+     "task_id": "MTL-59",
+     "category": 1,
+     "title": "Grok TUI lane 03 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "gbotr1": {
+     "task_id": "MTL-60",
+     "category": 1,
+     "title": "Grok TUI lane 04 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "gbotl1": {
+     "task_id": "MTL-61",
+     "category": 1,
+     "title": "Grok TUI lane 05 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "gbotf1": {
+     "task_id": "MTL-62",
+     "category": 1,
+     "title": "Grok TUI lane 06 on the Studio: oversee and move forward",
+     "mode": "act",
+     "why": "priority 1"
+    },
+    "gbotq1": {
+     "task_id": "MTL-63",
+     "category": 1,
+     "title": "Grok TUI lane 07 on the Studio: oversee and move forward",
+     "mode": "oversee (read-only: watch the lane, report stalls to GbotAR0)",
+     "why": "priority 1"
+    },
+    "gbots1": {
+     "task_id": "MTL-64",
+     "category": 1,
+     "title": "Grok TUI lane 08 on the Studio: oversee and move forward",
+     "mode": "oversee (read-only: watch the lane, report stalls to GbotAR0)",
+     "why": "priority 1"
+    }
+   },
+   "unassigned": [
+    {
+     "id": "MTL-65",
+     "category": 1,
+     "title": "Grok TUI lane 09 on the Studio: oversee and move forward",
+     "status": "in-progress",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-66",
+     "category": 1,
+     "title": "Grok TUI lane 10 on the Studio: oversee and move forward",
+     "status": "in-progress",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-67",
+     "category": 1,
+     "title": "Grok TUI lane 11 on the Studio: oversee and move forward",
+     "status": "in-progress",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-68",
+     "category": 1,
+     "title": "Grok TUI lane 12 on the Studio: oversee and move forward",
+     "status": "in-progress",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-10",
+     "category": 3,
+     "title": "AGNG collage video batch (1,001 videos)",
+     "status": "queued",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-12",
+     "category": 3,
+     "title": "Spark capsule videos (Daniel voice, paced rate)",
+     "status": "queued",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-33",
+     "category": 3,
+     "title": "Instagram-to-YouTube: 50 reels",
+     "status": "queued",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-35",
+     "category": 3,
+     "title": "Michigan marijuana video",
+     "status": "queued",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-37",
+     "category": 3,
+     "title": "Joyful Latin dance video",
+     "status": "queued",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-40",
+     "category": 3,
+     "title": "Russian apology video",
+     "status": "queued",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-41",
+     "category": 3,
+     "title": "AI rap video",
+     "status": "queued",
+     "owner_lock": null
+    },
+    {
+     "id": "MTL-43",
+     "category": 3,
+     "title": "AGNG-Rhizome 100 videos",
+     "status": "queued",
+     "owner_lock": null
+    }
+   ],
+   "rule": "Owners keep their own lanes first (email GbotE1, voice GbotV1, AGNG2 GbotM1); every other bot takes the highest free priority: 1 Grok TUI oversight, 2 inbox/quizzes, 3 queued videos, 4 podcasts. Read-only bots oversee only."
+  }
+ },
+ "mirror": {
+  "schema": "agents-backlog/app-mirror@1",
+  "rule": "complete = files and bytes >= 98% of the largest copy (GbotE1's rule); mirrored = complete on all five locations (box, Studio, Air, Mini, iCloud). Big binaries kept off the Mini and Air by Edgar's decision count as partial there until POINTER.md rules are folded into the audit.",
+  "sources": {
+   "parity": {
+    "source": "workspace:edgars-ai-applications-parity-2026-12-04.md",
+    "sha256": "cc3a9bed247f9d4aaa7ba611ff1b525d6c9817eff91065d0b5c8e513a7bea375",
+    "generated": "2026-12-04 13:37 America/Detroit"
+   },
+   "chaucer_subapps": {
+    "source": "workspace:ollama-app-audit-2026-12-04/menu-subapps.json",
+    "sha256": "561e25f7c56b5ddbda7c750bbf193ba5959a5c0dd0dfa483c78a289479b0dc02"
+   }
+  },
+  "apps": [
+   {
+    "n": 1,
+    "slug": "gbotar0",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "complete",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 2,
+    "slug": "bot-agng2-maintainer",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "complete",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 3,
+    "slug": "bot-antigod-notgod-rhizombics-podcast",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 4,
+    "slug": "bot-context-memory-bridge",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 5,
+    "slug": "bot-email-calendar-ops",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "complete",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 6,
+    "slug": "bot-fotos-fam",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 7,
+    "slug": "bot-gbotq1-queue-manager",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 8,
+    "slug": "bot-gbots1-status-monitor",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 9,
+    "slug": "bot-latest-in-ai",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 10,
+    "slug": "bot-master-team-1",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 11,
+    "slug": "bot-master-team-2",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 12,
+    "slug": "bot-master-team-3",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 13,
+    "slug": "bot-master-teams",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 14,
+    "slug": "bot-pornotheologist",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 15,
+    "slug": "bot-regex-bot",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "complete",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 16,
+    "slug": "bot-voice-memo-bot",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "complete",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 17,
+    "slug": "master-task-list",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "complete",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 18,
+    "slug": "voice-memo-bot-desktop",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "complete",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 19,
+    "slug": "muse-ai",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "complete",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 20,
+    "slug": "olympus",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 21,
+    "slug": "latest-in-ai-desktop",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "partial",
+     "air": "partial",
+     "mini": "missing",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 22,
+    "slug": "consolidated-apps",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "missing",
+     "air": "complete",
+     "mini": "complete",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 23,
+    "slug": "codex",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "partial",
+     "air": "complete",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 24,
+    "slug": "autoposting",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "partial",
+     "air": "complete",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 25,
+    "slug": "chaucer",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "complete",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "missing"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 26,
+    "slug": "aphorism-reel",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "missing",
+     "air": "partial",
+     "mini": "partial",
+     "icloud": "missing"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 27,
+    "slug": "agng2-box-frontier",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "complete",
+     "mini": "complete",
+     "icloud": "complete"
+    },
+    "mirrored": true
+   },
+   {
+    "n": 28,
+    "slug": "fotos-fam-app",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "complete",
+     "mini": "complete",
+     "icloud": "complete"
+    },
+    "mirrored": true
+   },
+   {
+    "n": 29,
+    "slug": "chaucer-studio",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 30,
+    "slug": "gbotar0-status-tracker",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "partial",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 31,
+    "slug": "edgars-life-feed",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "complete",
+     "air": "partial",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 32,
+    "slug": "regex-bot-desktop",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 33,
+    "slug": "agng-posting",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "missing",
+     "mini": "complete",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 34,
+    "slug": "agng-posting-app",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 35,
+    "slug": "agng-mistral",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 36,
+    "slug": "mistral-agng2",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 37,
+    "slug": "agng-rhizome-production",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 38,
+    "slug": "charm",
+    "private": false,
+    "hosts": {
+     "box": "partial",
+     "studio": "partial",
+     "air": "missing",
+     "mini": "complete",
+     "icloud": "partial"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 39,
+    "slug": "sapp0-operations",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 40,
+    "slug": "french-woman-podcast",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 41,
+    "slug": "playing-god",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 42,
+    "slug": "how-to-deal-with-edgar",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 43,
+    "slug": "chaucer-shards",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 44,
+    "slug": "anima-renaissance",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 45,
+    "slug": "private-app-01",
+    "private": true,
+    "hosts": {
+     "box": "missing",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 46,
+    "slug": "archives-frankie",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 47,
+    "slug": "icloud-agng-posting-continuations",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 48,
+    "slug": "icloud-latest-in-ai",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 49,
+    "slug": "icloud-muse-ai",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 50,
+    "slug": "icloud-voice-memos-canon",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 51,
+    "slug": "icloud-voice-transcripts",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 52,
+    "slug": "icloud-fotos-fam",
+    "private": false,
+    "hosts": {
+     "box": "missing",
+     "studio": "complete",
+     "air": "missing",
+     "mini": "missing",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   },
+   {
+    "n": 53,
+    "slug": "capp0",
+    "private": false,
+    "hosts": {
+     "box": "complete",
+     "studio": "missing",
+     "air": "missing",
+     "mini": "complete",
+     "icloud": "complete"
+    },
+    "mirrored": false
+   }
+  ],
+  "chaucer_subapps": [
+   {
+    "slug": "agent-board",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "ai-tree",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "aikido-security",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "answering-bell",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "application-calendar-deck",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "applications",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "archive-and-ledger",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "archive-vault",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "assignment-atelier",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "audit-trail",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "backend-progress",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-01",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "calendar-atelier",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "completed-hall",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "conductors-podium",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-02",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-03",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "cosmos-desk",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "cosmos-underground",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "critical-list",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "daily-personality-quiz",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "daily-rhythm-desk",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "daily-series-stage",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "daily-updates",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-04",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-05",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-06",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-07",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "entropy-the-game",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "essay-engine-room",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-08",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "grants",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-09",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "hosts-watchtower",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "interview-chase",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "invitation-desk",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-10",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "latest-in-ai",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "les-bonheurs",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "les-bonheurs-podcast",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "linkedin-influencer-desk",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "master-task-list",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "meditating-inside-the-storm",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-11",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-12",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "mushroom-channel",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "narration-studio",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "ollama-engine-room",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "operating-library",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "operations-console",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "operations-deck",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-13",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "philosophy-schools",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "podcast-video-posting",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "posting-command",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "psychology-philosophy-jobs",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "qubit-gates-playground",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "scholarships",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "sibling-channels",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "six-surfaces",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "sop-modus-operandi",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "star-one",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "the-application-calendar",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "the-doctrine",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "the-listening-hall",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "the-motifs",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "the-play-card-app",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "the-replica",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "chaucer-private-14",
+    "private": true,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   },
+   {
+    "slug": "video-atelier",
+    "private": false,
+    "hosts": {
+     "studio": "present (source; Ollama-audited there)",
+     "box": "present",
+     "air": "not checked per sub-app (Chaucer parent: partial)",
+     "mini": "not checked per sub-app (Chaucer parent: partial)",
+     "icloud": "not checked per sub-app (Chaucer parent: missing)"
+    },
+    "verified_on": [
+     "studio",
+     "box"
+    ],
+    "mirrored": false
+   }
+  ],
+  "counts": {
+   "manifest_apps_listed": 53,
+   "mirrored_all_five": 2,
+   "complete_by_host": {
+    "box": 25,
+    "studio": 30,
+    "air": 5,
+    "mini": 9,
+    "icloud": 33
+   },
+   "present_by_host": {
+    "box": 42,
+    "studio": 50,
+    "air": 29,
+    "mini": 28,
+    "icloud": 51
+   },
+   "chaucer_subapps_listed": 70,
+   "chaucer_subapps_on_studio_and_box": 70,
+   "chaucer_subapps_mirrored_verified": 0,
+   "masked": {
+    "apps": 1,
+    "chaucer_subapps": 14
+   }
+  }
+ },
+ "sources": {
+  "agents.json": "f0a464c66ddf4917751b23593164852ab799e3154785f5328a8bea800aa1c621",
+  "known-work.json": "a067b36e7578ceec044d53faa05d4138c70f293492f94c7b4b6fdb645d557fa1",
+  "critical-path.json": "72bfa097b2e725ff19718cc879c612ddd6de19d52ee4ecb322816eda7294e32b",
+  "tasks/bot-candidates.json": "c923117bef0541a71d259276dbe6a7e7f4870e4f86a914e8eb05c0b825c8ed3c",
+  "mirror/app-mirror.json": "eec203e9223de922aee9e44abb00c6f2e239420db43c3622125dbfbb01fd400a",
+  "tasks/public-tasks.json": "f69ac0bf3e3e311c3a12485a6aa0c03b26b34ce9295af9466f44c3c5ad8dc647",
+  "tasks/q1-queue.json": "899dfe44a3ba2a04bc285809557472638bc0a7632754bf27bf2d106c6f4a58a8",
+  "dispatch/queue.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "plans/latest-plan.json": "b31ad9d4947fd0db7b181ca5468ba7a6eca61b4f80bcf7fb79e2a0bb1d1ac3a5"
+ },
+ "limits": [
+  "Spawn starts local Ollama workers on the host running app.py only (60-80% of CPUs, within the host budget).",
+  "Grok Bot agents are not started by this app; they read dispatch/queue.jsonl on their next turn.",
+  "The private seat is owner-only behind Cloudflare Access; its tasks never appear here."
+ ]
+}

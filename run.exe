@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# run.exe — Agents & Backlog launcher (write-forward, 2026-12-04).
+# Unlike the older plan-only run.exe, this one RUNS a play from ollama-plays.json.
+#   ./run.exe                 ask local Ollama to pick one play for "keep every agent busy on the critical path", then run it
+#   ./run.exe <play-id>       run that play directly (roster, status, plan, plan-offline, queue, tasks, verify, export)
+#   ./run.exe --list          list plays
+# Env: OLLAMA_HOST (default http://127.0.0.1:11434)  AB_MODEL / OLLAMA_MODEL (default qwen3-coder:30b)
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; export APP_DIR
+command -v python3 >/dev/null 2>&1 || { echo "run.exe: python3 is required" >&2; exit 127; }
+exec python3 - "$@" <<'PYEOF'
+import json, os, shlex, subprocess, sys, urllib.request
+APP = os.environ["APP_DIR"]
+plays = json.load(open(os.path.join(APP, "ollama-plays.json")))
+by_id = {p["id"]: p for p in plays["plays"]}
+args = sys.argv[1:]
+if args[:1] in (["--list"], ["-l"]):
+    for p in plays["plays"]:
+        print("%-13s %s" % (p["id"], p["desc"]))
+    sys.exit(0)
+if args[:1] in (["--help"], ["-h"]):
+    print(open(os.path.join(APP, "run.exe")).read().split("APP_DIR=")[0]); sys.exit(0)
+pick, how = (args[0], "argument") if args else (None, None)
+if pick is None:
+    host = (os.environ.get("OLLAMA_HOST") or "http://127.0.0.1:11434").rstrip("/")
+    host = host if "://" in host else "http://" + host
+    model = os.environ.get("AB_MODEL") or os.environ.get("OLLAMA_MODEL") or "qwen3-coder:30b"
+    try:
+        tags = [m["name"] for m in json.load(urllib.request.urlopen(host + "/api/tags", timeout=5))["models"]]
+        if model not in tags and tags:
+            model = next((m for m in ["qwen3-coder:30b", "qwen2.5:7b-instruct", "qwen2.5:1.5b-instruct", "qwen2.5:0.5b"] if m in tags), tags[0])
+        prompt = ("Goal: keep every agent busy on the critical path. Pick exactly one play id from this list and reply with only the id: "
+                  + ", ".join("%s (%s)" % (p["id"], p["desc"]) for p in plays["plays"]))
+        req = urllib.request.Request(host + "/api/generate", data=json.dumps({"model": model, "prompt": prompt, "stream": False, "options": {"temperature": 0}}).encode(),
+                                     headers={"content-type": "application/json"})
+        reply = json.load(urllib.request.urlopen(req, timeout=int(os.environ.get("OLLAMA_TIMEOUT", "180"))))["response"].strip().strip("`'\". ").lower()
+        pick = next((i for i in by_id if reply == i), None) or next((i for i in sorted(by_id, key=len, reverse=True) if i in reply), None)
+        how = "ollama %s replied %r" % (model, reply[:40])
+    except Exception as e:
+        how = "ollama unavailable (%s)" % type(e).__name__
+    if pick not in by_id:
+        pick, how = plays["default_play"], (how or "") + "; fell back to default play"
+if pick not in by_id:
+    print("run.exe: unknown play %r; try --list" % pick, file=sys.stderr); sys.exit(2)
+print("run.exe: play %s (%s)" % (pick, how), file=sys.stderr)
+sys.exit(subprocess.call(shlex.split(by_id[pick]["cmd"]) + args[1:], cwd=APP))
+PYEOF

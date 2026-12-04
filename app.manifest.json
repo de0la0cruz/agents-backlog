@@ -1,0 +1,25 @@
+{
+ "schema": "gbotar0.app.standalone/v1",
+ "app": "agents-backlog",
+ "title": "Agents & Backlog",
+ "agent": "GbotAR0",
+ "version": "1.0.0",
+ "updated": "2026-12-04T15:00:00-05:00",
+ "timezone": "America/Detroit",
+ "repo": "(not created yet; proposed de0la0cruz/agents-backlog, public)",
+ "branch": "main",
+ "single_writer": "GbotAR0",
+ "website_mirror": "edgaraiapps.com/agents (bundles export/agents-backlog.public.json)",
+ "entrypoints": {
+  "roster": "python3 app.py roster",
+  "plan": "python3 app.py plan",
+  "plan_offline": "python3 app.py plan --no-llm",
+  "serve": "python3 app.py serve 8799",
+  "verify": "python3 app.py verify",
+  "tests": "python3 -m unittest discover -s tests",
+  "play": "./run.exe"
+ },
+ "ollama": {"host": "http://127.0.0.1:11434", "default_model": "qwen3-coder:30b"},
+ "ledger": {"chain_id": "agents-backlog-ledger-1", "path": "ledger/cosmos_chain.jsonl", "cli": "ledger/chain_cli.py"},
+ "status": "not LIVE; heartbeats not wired yet"
+}

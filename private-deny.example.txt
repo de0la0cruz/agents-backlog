@@ -1,0 +1,4 @@
+# Copy to ~/.git-mesh/private-deny.txt (or point $AB_PRIVATE_DENY at your own file). NEVER commit the real file.
+# One case-insensitive regex per line. Placeholders only below.
+example-private-repo-name
+example-private-person
