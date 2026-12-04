@@ -7,3 +7,8 @@ claude-backend.json
 *.local.json
 private-deny.txt
 .git-mesh/
+.monitor.lock
+monitor/state/
+dispatch/outbox/
+dispatch/assignments.json
+monitor-data/

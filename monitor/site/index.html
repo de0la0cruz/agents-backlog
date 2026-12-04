@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent Conductor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Agent Conductor <span class="muted small">Heartbeat Monitor v3</span></h1>
+  <p class="sub">Every agent, its sub-agent slots on box, studio, mini and air, the master task list, the critical path and the memory log. Times in ET (America/Detroit). Only real beats are shown; no beat means "no heartbeat yet".</p>
+</header>
+<div id="banner" class="banner" hidden></div>
+<section id="summary" class="summary" aria-live="polite"></section>
+<nav class="tabs" id="tabs">
+  <a href="#tree" data-tab="tree">Agent tree</a>
+  <a href="#tasks" data-tab="tasks">Master task list</a>
+  <a href="#path" data-tab="path">Critical path</a>
+  <a href="#memory" data-tab="memory">Memory</a>
+</nav>
+<section id="controls" class="controls" hidden></section>
+<main>
+  <section id="view-tree" class="view"></section>
+  <section id="view-tasks" class="view" hidden></section>
+  <section id="view-path" class="view" hidden></section>
+  <section id="view-memory" class="view" hidden></section>
+</main>
+<footer class="muted small" id="foot"></footer>
+<script src="app.js"></script>
+</body>
+</html>

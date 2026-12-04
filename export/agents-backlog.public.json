@@ -2,7 +2,7 @@
  "schema": "agents-backlog/public@1",
  "app": "agents-backlog",
  "version": "1.0.0",
- "generatedAt": "2026-12-04T20:01:52Z",
+ "generatedAt": "2026-12-04T20:25:29Z",
  "statusWords": "Never GREEN or LIVE. queued, dispatched, running, done, blocked-on-Edgar, asleep, down, not wired yet.",
  "teams": {
   "Master Team 1": [
@@ -4050,6 +4050,66 @@
    }
   }
  },
+ "beats": {
+  "schema": "heartbeat-monitor/beats@2",
+  "generatedAt": "2026-12-04T20:25:29Z",
+  "rule": "ACTIVE = beat within 10 min; PENDING = no beat yet, asleep (10 min to 6 h) or ended; OFFLINE = down (error or silent over 6 h).",
+  "beats": []
+ },
+ "workstreams": {
+  "schema": "agents-backlog/workstreams@1",
+  "updated": "2026-12-04T15:15:00-05:00",
+  "timezone": "America/Detroit",
+  "write_cap": 6,
+  "per_agent_slot_cap": 4,
+  "same_host": true,
+  "mini_free_floor_gb": 5,
+  "note": "The 44 helper slots in agents.json are capacity, not the writer limit. A tick may fill up to 4 slots per agent. Those helpers may serve at most 6 writing workstreams, with one writer per target folder. Read-only helpers and watchers may fill remaining slots. A task's host is where the work happens; its slot sits on that same computer, which keeps the Mini 5 GB free-disk floor enforceable. The private seat is never dispatched.",
+  "held_agents": [
+   "gbotv1"
+  ],
+  "held_reason": "V1 is held; podcast and voice-memo writing waits behind the writing cap and the TUI lanes at the head of the queue.",
+  "preferred_writers": [
+   {
+    "id": "MTL-57",
+    "host": "studio",
+    "role": "Grok TUI lane 01 on the Studio"
+   },
+   {
+    "id": "MTL-58",
+    "host": "studio",
+    "role": "Grok TUI lane 02 on the Studio"
+   },
+   {
+    "id": "MTL-59",
+    "host": "studio",
+    "role": "Grok TUI lane 03 on the Studio"
+   },
+   {
+    "id": "MTL-60",
+    "host": "studio",
+    "role": "Grok TUI lane 04 on the Studio"
+   },
+   {
+    "id": "MTL-56",
+    "host": "studio",
+    "owner": "gbote1",
+    "role": "E1 action-needed email run"
+   }
+  ],
+  "queue_head": [
+   {
+    "id": "MTL-61",
+    "host": "studio",
+    "role": "Grok TUI lane 05 on the Studio"
+   },
+   {
+    "id": "MTL-62",
+    "host": "studio",
+    "role": "Grok TUI lane 06 on the Studio"
+   }
+  ]
+ },
  "sources": {
   "agents.json": "f0a464c66ddf4917751b23593164852ab799e3154785f5328a8bea800aa1c621",
   "known-work.json": "a067b36e7578ceec044d53faa05d4138c70f293492f94c7b4b6fdb645d557fa1",
@@ -4059,11 +4119,14 @@
   "tasks/public-tasks.json": "f69ac0bf3e3e311c3a12485a6aa0c03b26b34ce9295af9466f44c3c5ad8dc647",
   "tasks/q1-queue.json": "899dfe44a3ba2a04bc285809557472638bc0a7632754bf27bf2d106c6f4a58a8",
   "dispatch/queue.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "plans/latest-plan.json": "b31ad9d4947fd0db7b181ca5468ba7a6eca61b4f80bcf7fb79e2a0bb1d1ac3a5"
+  "dispatch/workstreams.json": "2628f607422908b71ed0397d5f1855fc5eae6a51bfede49a0ae68a9c5b651e88",
+  "plans/latest-plan.json": "b31ad9d4947fd0db7b181ca5468ba7a6eca61b4f80bcf7fb79e2a0bb1d1ac3a5",
+  "beats/beats.json": "0f75c39a816904e84e6d4392f5286a6efa908c4f0c9f4679e51b8727e68344ea"
  },
  "limits": [
   "Spawn starts local Ollama workers on the host running app.py only (60-80% of CPUs, within the host budget).",
   "Grok Bot agents are not started by this app; they read dispatch/queue.jsonl on their next turn.",
+  "Writing workstreams are capped at 6 (dispatch/workstreams.json); a task's slot sits on the host where the work happens; Mini keeps 5 GB free.",
   "The private seat is owner-only behind Cloudflare Access; its tasks never appear here."
  ]
 }

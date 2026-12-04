@@ -11,6 +11,7 @@
 2. One writer per folder at a time. A target locked by an open dispatch is not handed out again until it is `done`, `fail` or `void`.
 3. Gates stay closed until Edgar clears them in his own words; an agent's approval never counts as Edgar's.
 4. Mini keeps 5 GB free; big binaries stay off the Mini and Air (POINTER.md instead).
+4b. At most 6 writing workstreams at once (`dispatch/workstreams.json`); a task's slot sits on the host where the work happens. Read-only helpers may still fill remaining slots.
 5. No emails, phones, tokens, private repo names or the private seat's details in any file. `app.py verify` and `scripts/scan_private.sh` must be CLEAN before every commit. Private names live only in a host-local deny file (`$AB_PRIVATE_DENY` or `~/.git-mesh/private-deny.txt`, never committed; see `private-deny.example.txt`) plus a hashed fallback in `scripts/privacy_terms.py`; never write them into the repo, tests or docs.
 6. Status words: ACTIVE, PENDING, OFFLINE, queued, dispatched, running, done, blocked-on-Edgar. Never GREEN or LIVE without a verified beat.
 

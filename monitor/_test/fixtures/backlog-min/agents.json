@@ -1,0 +1,80 @@
+{
+  "schema": "heartbeat-monitor/agents@2",
+  "extends": "agents-backlog/agents@1",
+  "source": "EXAMPLE fixture for tests, not real roster data",
+  "count": 4,
+  "hosts": [
+    "box",
+    "studio",
+    "mini",
+    "air"
+  ],
+  "slotsPerHost": 4,
+  "perAgentTotalCap": 4,
+  "heartbeat": {
+    "schema": "heartbeat-monitor/beats@2",
+    "asleep_after_sec": 600,
+    "down_after_sec": 21600
+  },
+  "agents": [
+    {
+      "slug": "gbotar0",
+      "name": "GbotAR0 \u00b7 Relay",
+      "private": false,
+      "home_host": "studio",
+      "slots": {
+        "studio": 4,
+        "mini": 0,
+        "box": 0,
+        "air": 0
+      },
+      "write_mode": "own-lane",
+      "dispatch": true,
+      "repo": "example/ar0"
+    },
+    {
+      "slug": "gbotr1",
+      "name": "GbotR1 \u00b7 REGEX",
+      "private": false,
+      "home_host": "studio",
+      "slots": {
+        "studio": 2,
+        "mini": 1,
+        "box": 1,
+        "air": 0
+      },
+      "write_mode": "own-lane",
+      "dispatch": true,
+      "repo": "example/r1"
+    },
+    {
+      "slug": "gbotq1",
+      "name": "GbotQ1 \u00b7 Queue",
+      "private": false,
+      "home_host": "box",
+      "slots": {
+        "studio": 1,
+        "mini": 0,
+        "box": 1,
+        "air": 0
+      },
+      "write_mode": "read-only",
+      "dispatch": true,
+      "repo": "example/q1"
+    },
+    {
+      "slug": "private-seat",
+      "name": "private seat",
+      "private": true,
+      "home_host": "studio",
+      "slots": {
+        "studio": 4,
+        "mini": 0,
+        "box": 0,
+        "air": 0
+      },
+      "write_mode": "none",
+      "dispatch": false
+    }
+  ]
+}

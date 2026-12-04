@@ -1,0 +1,25 @@
+{
+  "schema": "agents-backlog/workstreams@1",
+  "updated": "2026-12-04T15:15:00-05:00",
+  "timezone": "America/Detroit",
+  "write_cap": 6,
+  "per_agent_slot_cap": 4,
+  "same_host": true,
+  "mini_free_floor_gb": 5,
+  "note": "The 44 helper slots in agents.json are capacity, not the writer limit. A tick may fill up to 4 slots per agent. Those helpers may serve at most 6 writing workstreams, with one writer per target folder. Read-only helpers and watchers may fill remaining slots. A task's host is where the work happens; its slot sits on that same computer, which keeps the Mini 5 GB free-disk floor enforceable. The private seat is never dispatched.",
+  "held_agents": [
+    "gbotv1"
+  ],
+  "held_reason": "V1 is held; podcast and voice-memo writing waits behind the writing cap and the TUI lanes at the head of the queue.",
+  "preferred_writers": [
+    {"id": "MTL-57", "host": "studio", "role": "Grok TUI lane 01 on the Studio"},
+    {"id": "MTL-58", "host": "studio", "role": "Grok TUI lane 02 on the Studio"},
+    {"id": "MTL-59", "host": "studio", "role": "Grok TUI lane 03 on the Studio"},
+    {"id": "MTL-60", "host": "studio", "role": "Grok TUI lane 04 on the Studio"},
+    {"id": "MTL-56", "host": "studio", "owner": "gbote1", "role": "E1 action-needed email run"}
+  ],
+  "queue_head": [
+    {"id": "MTL-61", "host": "studio", "role": "Grok TUI lane 05 on the Studio"},
+    {"id": "MTL-62", "host": "studio", "role": "Grok TUI lane 06 on the Studio"}
+  ]
+}

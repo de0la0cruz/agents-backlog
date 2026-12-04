@@ -1,0 +1,87 @@
+{
+  "schema": "agents-backlog/critical-path@1",
+  "stages": [
+    {
+      "stage": 1,
+      "title": "EXAMPLE stage",
+      "items": [
+        {
+          "id": "EX-01",
+          "title": "EXAMPLE item EX-01",
+          "owner": "gbotr1",
+          "host": "studio",
+          "targets": [
+            "studio:/example/EX-01"
+          ],
+          "mode": "write",
+          "stealable": false,
+          "depends_on": [],
+          "gate": null,
+          "status": "open"
+        },
+        {
+          "id": "EX-02",
+          "title": "EXAMPLE item EX-02",
+          "owner": "gbotr1",
+          "host": "studio",
+          "targets": [
+            "studio:/example/EX-02"
+          ],
+          "mode": "write",
+          "stealable": false,
+          "depends_on": [
+            "EX-01"
+          ],
+          "gate": null,
+          "status": "open"
+        },
+        {
+          "id": "EX-03",
+          "title": "EXAMPLE item EX-03",
+          "owner": "gbotr1",
+          "host": "studio",
+          "targets": [
+            "studio:/example/EX-03"
+          ],
+          "mode": "write",
+          "stealable": false,
+          "depends_on": [
+            "EX-02"
+          ],
+          "gate": null,
+          "status": "open"
+        },
+        {
+          "id": "EX-04",
+          "title": "EXAMPLE item EX-04",
+          "owner": "gbotq1",
+          "host": "studio",
+          "targets": [],
+          "mode": "read-only",
+          "stealable": false,
+          "depends_on": [],
+          "gate": "EXAMPLE gate: Edgar says yes",
+          "status": "open"
+        }
+      ]
+    }
+  ],
+  "per_agent_fill": {
+    "templates": [
+      {
+        "id": "UP-hb",
+        "title": "EXAMPLE: send heartbeat beats for {agent} helpers on {host}",
+        "mode": "own-lane",
+        "targets": [
+          "repo:{repo}/heartbeat@{host}"
+        ]
+      },
+      {
+        "id": "UP-parity",
+        "title": "EXAMPLE: check {agent}'s own copy on {host} (read-only)",
+        "mode": "read-only",
+        "targets": []
+      }
+    ]
+  }
+}

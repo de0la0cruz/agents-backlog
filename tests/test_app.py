@@ -112,29 +112,73 @@ class Planner(Base):
         self.assertEqual(r["slots"]["total"], 40)  # 44 minus the private seat's 4
         self.assertIn("CP2-04", [b["id"] for b in r["blocked"]])
         self.assertIn("CP1-05", [w["id"] for w in r["waiting"]])
-        # stage 1 before stage 2 for the hub's own slots
-        ar0 = [x["item_id"] for x in r["assignments"] if x["agent"] == "gbotar0"]
-        self.assertEqual(ar0[0], "CP1-01")
+        writes = [x for x in r["assignments"] if x.get("mode") in ("write", "own-lane", "draft-only") and x.get("origin") != "fill" and x.get("source") != "per-agent-fill"]
+        self.assertLessEqual(len(writes), 6)
+        self.assertEqual(r["writing"]["cap"], 6)
+        # preferred writers (4 Studio TUI lanes + E1 email) take the cap first
+        self.assertTrue({"MTL-57", "MTL-58", "MTL-59", "MTL-60", "MTL-56"} <= {x["item_id"] for x in writes})
+        # same-host: a pinned task never sits on a different computer
+        for x in r["assignments"]:
+            if x["item_id"] in ("MTL-57", "MTL-58", "MTL-59", "MTL-60", "MTL-56", "MTL-61"):
+                self.assertEqual(x["host"], "studio", x)
+        # CP1-01 is pinned to the Mini; gbotar0 has no Mini slot, so it waits
+        self.assertTrue(any(d["id"] == "CP1-01" and "pinned" in d.get("why", "") for d in r["deferred"]))
+        # V1 is held
+        self.assertFalse(any(x["agent"] == "gbotv1" and x.get("origin") != "fill" and x.get("source") != "per-agent-fill" for x in r["assignments"]))
 
     def test_dispatch_holds_slots_and_done_unlocks_dependencies(self):
         out = self.run_app("plan", "--no-llm", "--write-dispatch", "--no-write")
         self.assertEqual(out.returncode, 0, out.stderr)
         st = self.app.dispatch_state()
-        self.assertEqual(len(st), 40)
+        writes = [d for d in st.values() if d.get("mode") in ("write", "own-lane", "draft-only") and d.get("origin") != "fill"]
+        # workstream items have origin on the plan, not always on the queue line; cap still holds
+        write_items = [d for d in st.values() if str(d.get("item_id","")).startswith("MTL-") or d.get("mode") == "write"]
+        self.assertLessEqual(len([d for d in st.values() if d.get("mode") == "write"]), 6)
         r2 = self.app.plan(self.app.load_all())
-        self.assertEqual(r2["slots"]["busy"], 40)
-        self.assertEqual(r2["assignments"], [])
-        for d in st.values():
-            if d["item_id"] in ("CP1-01", "CP1-02", "CP1-03", "CP1-04"):
-                self.assertEqual(self.run_app("done", d["id"], "--by", "gbotar0").returncode, 0)
+        # open dispatches hold their slots; remaining idle slots may still get read-only upkeep
+        self.assertGreaterEqual(r2["slots"]["busy"], 6)
+        self.assertFalse(any(x["item_id"].startswith("MTL-") and x["item_id"] in {d["item_id"] for d in st.values()} for x in r2["assignments"] if x["item_id"] in ("MTL-57","MTL-58","MTL-59","MTL-60","MTL-56")))
+        # close one preferred writer; the next TUI lane at the head of the queue should be assigned
+        mtl = next(d for d in st.values() if d["item_id"] == "MTL-57")
+        self.assertEqual(self.run_app("done", mtl["id"], "--by", mtl["agent"]).returncode, 0)
         r3 = self.app.plan(self.app.load_all())
-        self.assertNotIn("CP1-05", [w["id"] for w in r3["waiting"]])
-        self.assertIn("CP1-05", [x["item_id"] for x in r3["assignments"]])
-        # the queue is append-only: 40 dispatch lines + 4 done lines
-        self.assertEqual(sum(1 for _ in open(os.path.join(self.root, "dispatch", "queue.jsonl"))), 44)
+        self.assertIn("MTL-62", [x["item_id"] for x in r3["assignments"]])
+        # the queue is append-only
+        n = sum(1 for _ in open(os.path.join(self.root, "dispatch", "queue.jsonl")))
+        self.assertGreaterEqual(n, 7)  # 6 writes + at least one done, plus any upkeep
 
     def test_unknown_done_id_refused(self):
         self.assertEqual(self.run_app("done", "D-nope").returncode, 2)
+
+    def test_same_host_and_writing_cap_and_v1_held(self):
+        r = self.app.plan(self.app.load_all())
+        writes = [x for x in r["assignments"] if x.get("mode") == "write" and x.get("source") != "per-agent-fill"]
+        self.assertEqual(len(writes), 6)
+        ids = [x["item_id"] for x in writes]
+        self.assertEqual(ids[:5], ["MTL-57", "MTL-58", "MTL-59", "MTL-60", "MTL-56"])
+        self.assertIn("MTL-61", ids)
+        self.assertTrue(any(d["id"] == "MTL-62" and "writing cap reached" in d.get("why", "") for d in r["deferred"]))
+        for x in writes:
+            self.assertEqual(x["host"], "studio")
+            self.assertTrue(x["slot"].startswith(x["agent"] + "--studio--"))
+        self.assertNotIn("gbotv1", [x["agent"] for x in writes])
+        self.assertNotIn("private-seat", [x["agent"] for x in r["assignments"]])
+        # read-only / upkeep still fills remaining slots
+        self.assertGreater(len(r["assignments"]), 6)
+        self.assertTrue(any(x.get("source") == "per-agent-fill" or x.get("mode") == "read-only" for x in r["assignments"]))
+
+    def test_export_includes_public_beats(self):
+        now = self.app.iso(self.app.now_utc())
+        json.dump({"schema": "heartbeat-monitor/beats@2", "beats": [
+            {"slug": "gbotl1--box--1", "kind": "subagent", "parent": "gbotl1", "host": "box", "at": now, "task": "digest"},
+            {"slug": "private-seat", "kind": "agent", "parent": "private-seat", "host": "studio", "at": now, "task": "secret work", "error": "nope", "version": "x"}
+        ]}, open(os.path.join(self.root, "beats", "beats.json"), "w"))
+        v = self.app.export(self.app.load_all())
+        slugs = [b["slug"] for b in v["beats"]["beats"]]
+        self.assertIn("gbotl1--box--1", slugs)
+        self.assertNotIn("private-seat", slugs)
+        self.assertFalse(any(b.get("parent") == "private-seat" for b in v["beats"]["beats"]))
+        self.assertFalse(self.app.has_private(json.dumps(v)))
 
 
 class Heartbeats(Base):

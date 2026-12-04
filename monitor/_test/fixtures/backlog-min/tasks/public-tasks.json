@@ -1,0 +1,32 @@
+{
+  "schema": "agents-backlog/tasks@1",
+  "count": 2,
+  "tasks": [
+    {
+      "id": "EX-P1",
+      "title": "EXAMPLE public task one",
+      "status": "queued",
+      "owner": "gbotar0",
+      "priority": 5,
+      "lane": "",
+      "stage": 2,
+      "dispatchable": true,
+      "targets": [
+        "mtl:EX-P1"
+      ]
+    },
+    {
+      "id": "EX-P2",
+      "title": "EXAMPLE public task two (in progress elsewhere)",
+      "status": "in-progress",
+      "owner": "gbotar0",
+      "priority": 6,
+      "lane": "",
+      "stage": 2,
+      "dispatchable": false,
+      "targets": [
+        "mtl:EX-P2"
+      ]
+    }
+  ]
+}

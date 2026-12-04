@@ -1,0 +1,15 @@
+# Published files in monitor/ (F1 r2 folded in; privacy terms imported from scripts.privacy_terms)
+0e0a31f16836a1df202505054f22f0033a3492ff66c2bbb455a2e99895c4740f  ./CHANGES-r2.md
+5ec6363200281bf9f7b9cb3cd93a0526eaaf80605f2651871b26545bbf36f26d  ./INTEGRATION.md
+f84e03d06fedcbb780cff7f3fa604c33fef69ebf09246d1481bc7f7ae54a5699  ./README.md
+cdb6b730d9baf93a562b13e87728ff9598261aca7e0835ec0816ee7b0bd0f558  ./WEBSITE-HANDOFF.md
+66c1c4fe269f98709e1cd8b8347938a87e6a20740ce98b4afc02d7f9d113760a  ./_test/SMOKE-2026-12-04.txt
+48f2d70a745bc0d6aaba90e8e1141ed1fad5b6657c737ccf3734a5c515b1bb14  ./_test/fixtures/backlog-min/agents.json
+67914bdd73196fe3ad6a290d81d63f0eae84867f0138f0ac1da5b39e9e12ae4c  ./_test/fixtures/backlog-min/critical-path.json
+c813266ba4f31c0036c8046e7e24ec55a7437c3e38ceed2a34ce0709bbb23d6d  ./_test/fixtures/backlog-min/tasks/public-tasks.json
+d85a206c68d4a747578cfca42d8a326a8fced521260c21f391b74f03c839e259  ./_test/test_scheduler.py
+4dbd730d5d02592c9880f0d4fe468d0e0ab8b90c4919118da264d2c09795da30  ./_test/ui.test.js
+3d0533dafc43e70f27b5f5dd7cd1b9870c25a2ebce447c700843227b5b843d8f  ./conductor.py
+e928287fd3bc128ed6c343fba477918011cd779a083e8e87a32a7eada97ff648  ./site/app.js
+548af5fc9774c74365de71476d5f110ecadbe82ebd6038b19a1c279a84afb6b7  ./site/index.html
+b90a428525f54259b3e3f98538657fcdf80691aa30e1217bf6cfd35489b7df00  ./site/styles.css

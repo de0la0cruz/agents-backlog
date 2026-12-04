@@ -26,6 +26,9 @@ Commands:
   app.py memory add "text"  |  app.py memory show [--last N]
   app.py export            (writes export/agents-backlog.public.json, the file the website bundles)
   app.py serve [PORT]      (local read-only mirror of the website /agents page, default 8799)
+  app.py tick [--dry-run]  (F1 monitor tick: 6-writer cap, same-host slots, beats + queue.jsonl)
+  app.py beats [--from FILE]  (refresh beats/beats.json, private seat masked)
+  app.py dispatch          (plan --no-llm --write-dispatch)
   app.py verify            (JSON sanity, memory chain, ledger chain, privacy scan)
 """
 import argparse, datetime as dt, hashlib, html, json, os, re, subprocess, sys, time, urllib.request
@@ -257,6 +260,7 @@ def load_all():
         "cp": load_json(P("critical-path.json"), {}),
         "tasks": load_json(P("tasks", "public-tasks.json"), {"tasks": []}),
         "q1": load_json(P("tasks", "q1-queue.json"), {"rows": []}),
+        "bot_candidates": load_json(P("tasks", "bot-candidates.json"), {"candidates": []}),
         "beats": load_beats(),
         "dispatch": dispatch_state(),
         "memory": memory_entries(),
@@ -309,73 +313,25 @@ def build_slots(data):
     return slots
 
 
+def _plan_api():
+    mod = sys.modules.get(__name__)
+    if mod is not None:
+        return mod
+    import types
+    api = types.SimpleNamespace()
+    g = globals()
+    for k in ("ROOT", "HOSTS", "candidate_items", "done_item_ids", "open_dispatches", "build_slots", "collides"):
+        setattr(api, k, g[k])
+    return api
+
+
 def plan(data):
-    agents = {a["slug"]: a for a in data["agents"].get("agents", [])}
-    cands, blocked, waiting = candidate_items(data)
-    slots = build_slots(data)
-    idle = [s for s in slots if not s["busy"]]
-    locked = [t for d in open_dispatches(data["dispatch"]) for t in d.get("targets", [])]
-    assignments, deferred = [], []
-
-    def take(slot, item, why):
-        idle.remove(slot)
-        locked.extend(item.get("targets", []))
-        assignments.append({"slot": slot["slot"], "agent": slot["agent"], "host": slot["host"], "item_id": item["id"],
-                            "title": item["title"], "stage": item.get("stage"), "mode": item.get("mode", "write"),
-                            "targets": item.get("targets", []), "source": item.get("source"), "why": why})
-
-    def can_do(agent_slug, item):
-        a = agents.get(agent_slug, {})
-        if a.get("private") or not a.get("dispatch", True):
-            return False
-        if a.get("write_mode") == "read-only" and item.get("mode") not in ("read-only",):
-            return False
-        return True
-
-    for item in cands:
-        if collides(item.get("targets", []), locked):
-            deferred.append(dict(item, why="single-writer: target busy (" + ", ".join(item["targets"]) + ")"))
-            continue
-        owner = item.get("owner")
-        home = agents.get(owner, {}).get("home_host")
-        mine = [s for s in idle if s["agent"] == owner]
-        mine.sort(key=lambda s: (s["host"] != item.get("host"), s["host"] != home, s["host"], s["n"]))
-        if mine and can_do(owner, item):
-            take(mine[0], item, "owner lane")
-            continue
-        if item.get("stealable") or item.get("mode") == "read-only":
-            others = [s for s in idle if can_do(s["agent"], item)]
-            others.sort(key=lambda s: (s["host"] != item.get("host"), s["agent"], s["n"]))
-            if others:
-                take(others[0], item, "work-steal (paths disjoint)")
-                continue
-        deferred.append(dict(item, why="owner %s has no idle slot" % owner))
-
-    # per-agent upkeep: every idle slot gets own-lane or read-only work
-    fill = data["cp"].get("per_agent_fill", {}).get("templates", [])
-    open_keys = {(d.get("agent"), d.get("item_id")) for d in open_dispatches(data["dispatch"])}
-    done_ids = done_item_ids(data["cp"], data["dispatch"])
-    fill = [t for t in fill if all(dep in done_ids for dep in t.get("depends_on", []))]
-    for s in list(idle):
-        a = agents[s["agent"]]
-        for t in fill:
-            iid = "%s:%s:%s" % (t["id"], a["slug"], s["host"])
-            if any(x["item_id"] == iid for x in assignments) or (a["slug"], iid) in open_keys:
-                continue
-            if t["mode"] != "read-only" and a.get("write_mode") == "read-only":
-                continue
-            fmt = {"agent": a.get("code") or a["slug"], "host": s["host"], "repo": (a.get("repo") or a["slug"]).split("/")[-1]}
-            targets = [x.format(**fmt) for x in t.get("targets", [])]
-            if collides(targets, locked):
-                continue
-            take(s, {"id": iid, "title": t["title"].format(**fmt), "mode": t["mode"], "targets": targets,
-                     "stage": "upkeep", "source": "per-agent-fill"}, "idle slot upkeep (own lane)")
-            break
-
-    busy = [s for s in slots if s["busy"]]
-    return {"assignments": assignments, "deferred": deferred, "blocked": blocked, "waiting": waiting,
-            "slots": {"total": len(slots), "busy": len(busy), "assigned": len(assignments), "idle_after": len(idle)},
-            "private_seat": "owner-only (Cloudflare Access); not planned here"}
+    import importlib.util
+    path = P("scripts", "dispatcher.py")
+    spec = importlib.util.spec_from_file_location("ab_dispatcher_%s" % id(data), path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.build_plan(data, api=_plan_api())
 
 
 # ───────────────────────── Ollama
@@ -451,7 +407,11 @@ def write_dispatch(assignments, actor="agents-backlog"):
     out = []
     for a in assignments:
         did = "D-" + hashlib.sha256((a["slot"] + a["item_id"] + iso(now_utc())).encode()).hexdigest()[:10]
-        ev = {"event": "dispatch", "id": did, "at": iso(now_utc()), "by": actor, **{k: a[k] for k in ("slot", "agent", "host", "item_id", "title", "mode", "targets", "stage")}}
+        ev = {"event": "dispatch", "id": did, "at": iso(now_utc()), "by": actor, **{k: a[k] for k in ("slot", "agent", "host", "item_id", "title", "mode", "targets", "stage") if k in a}}
+        if a.get("origin"):
+            ev["origin"] = a["origin"]
+        if a.get("source"):
+            ev["source"] = a["source"]
         append_jsonl(P("dispatch", "queue.jsonl"), ev)
         out.append(ev)
     return out
@@ -604,6 +564,26 @@ def roster(data):
 
 
 # ───────────────────────── public view (shared with the website)
+def public_beats(data=None):
+    """Public-safe beats@2 copy: the private seat is omitted, states are derived here for the website sync."""
+    data = data or load_all()
+    now = now_utc()
+    out = []
+    for slug, b in (data.get("beats") or {}).items():
+        if not b or slug == "private-seat" or slug.startswith("private-seat--") or b.get("parent") == "private-seat":
+            continue
+        if has_private(json.dumps(b, ensure_ascii=False)):
+            continue
+        st = hb_state(b, now)
+        row = {k: b.get(k) for k in ("slug", "kind", "parent", "host", "at", "task", "started", "ended",
+                                     "version", "userPlayable", "ollamaPlayable", "uptimeSec", "error", "overLimit") if k in b or k in ("slug", "kind", "at")}
+        row["state"], row["detail"] = st[0], st[1]
+        out.append(row)
+    return {"schema": "heartbeat-monitor/beats@2", "generatedAt": iso(now),
+            "rule": "ACTIVE = beat within 10 min; PENDING = no beat yet, asleep (10 min to 6 h) or ended; OFFLINE = down (error or silent over 6 h).",
+            "beats": out}
+
+
 def public_view(data=None, result=None):
     data = data or load_all()
     result = result if result is not None else (load_json(P("plans", "latest-plan.json"), {}) or {}).get("plan") or plan(data)
@@ -630,7 +610,7 @@ def public_view(data=None, result=None):
     strip = lambda rows: [r for r in rows if r.get("agent") not in priv and r.get("owner") not in priv]
     disp = sorted(strip(list(data["dispatch"].values())), key=lambda d: d.get("at", ""), reverse=True)
     cp = data["cp"]
-    files = ["agents.json", "known-work.json", "critical-path.json", "tasks/bot-candidates.json", "mirror/app-mirror.json", "tasks/public-tasks.json", "tasks/q1-queue.json", "dispatch/queue.jsonl", "plans/latest-plan.json"]
+    files = ["agents.json", "known-work.json", "critical-path.json", "tasks/bot-candidates.json", "mirror/app-mirror.json", "tasks/public-tasks.json", "tasks/q1-queue.json", "dispatch/queue.jsonl", "dispatch/workstreams.json", "plans/latest-plan.json", "beats/beats.json"]
     return {
         "schema": "agents-backlog/public@1", "app": "agents-backlog", "version": VERSION, "generatedAt": iso(now_utc()),
         "statusWords": "Never GREEN or LIVE. queued, dispatched, running, done, blocked-on-Edgar, asleep, down, not wired yet.",
@@ -648,9 +628,12 @@ def public_view(data=None, result=None):
         "q1": {"found": data["q1"].get("found", False), "pointer": data["q1"].get("pointer"), "rows": data["q1"].get("rows", [])[:30]},
         "roster": roster(data),
         "mirror": load_json(P("mirror", "app-mirror.json"), {}),
+        "beats": public_beats(data),
+        "workstreams": (load_json(P("dispatch", "workstreams.json"), {}) or {}),
         "sources": {f: sha256_file(P(*f.split("/"))) for f in files},
         "limits": ["Spawn starts local Ollama workers on the host running app.py only (60-80% of CPUs, within the host budget).",
                    "Grok Bot agents are not started by this app; they read dispatch/queue.jsonl on their next turn.",
+                   "Writing workstreams are capped at 6 (dispatch/workstreams.json); a task's slot sits on the host where the work happens; Mini keeps 5 GB free.",
                    "The private seat is owner-only behind Cloudflare Access; its tasks never appear here."],
     }
 
@@ -840,6 +823,12 @@ def main(argv=None):
     p.add_argument("--no-write", action="store_true", help="print only; no plan file, memory entry or export")
     p.add_argument("--json", action="store_true")
     sub.add_parser("status"); sub.add_parser("roster"); sub.add_parser("tasks"); sub.add_parser("queue"); sub.add_parser("export"); sub.add_parser("verify")
+    tk = sub.add_parser("tick", help="F1 monitor tick: assign under the 6-writer cap, write beats and queue.jsonl")
+    tk.add_argument("--run", action="store_true"); tk.add_argument("--no-fill", action="store_true")
+    tk.add_argument("--dry-run", action="store_true")
+    bt = sub.add_parser("beats", help="refresh beats/beats.json from local-beats and optional files, then export")
+    bt.add_argument("--from", dest="src", action="append", default=[], help="extra beats.json to merge")
+    sub.add_parser("dispatch", help="plan and append assignments to dispatch/queue.jsonl (same as plan --write-dispatch --no-llm)")
     d = sub.add_parser("done"); d.add_argument("id"); d.add_argument("--by", default="agent"); d.add_argument("--note", default="")
     m = sub.add_parser("memory"); m.add_argument("action", choices=["add", "show"]); m.add_argument("text", nargs="?"); m.add_argument("--last", type=int, default=10)
     s = sub.add_parser("serve"); s.add_argument("port", nargs="?", type=int, default=8799)
@@ -894,6 +883,33 @@ def main(argv=None):
         v = export(); print("export/agents-backlog.public.json", len(v["agents"]), "agents"); return 0
     if args.cmd == "serve":
         serve(args.port); return 0
+    if args.cmd == "tick":
+        if args.dry_run:
+            r = plan(load_all())
+            print(json.dumps({"dry_run": True, "assignments": r["assignments"], "deferred": r.get("deferred", [])[:20],
+                              "writing": r.get("writing"), "slots": r["slots"]}, indent=1))
+            return 0
+        from scripts.dispatcher import tick as _tick, refresh_beats
+        res = _tick(ROOT, run=args.run, fill=not args.no_fill)
+        refresh_beats(ROOT)
+        export(load_all())
+        print(json.dumps({k: res[k] for k in ("assigned", "filled", "skipped", "reaped", "idleAgents") if k in res}, indent=1, default=str))
+        return 0
+    if args.cmd == "beats":
+        from scripts.dispatcher import refresh_beats
+        doc = refresh_beats(ROOT, extra=args.src)
+        export(load_all())
+        print("beats/beats.json", len(doc.get("beats") or []), "beats")
+        return 0
+    if args.cmd == "dispatch":
+        args.write_dispatch, args.no_llm, args.no_write = True, True, False
+        args.spawn_local = 0
+        args.json = False
+        args.dry_run = False
+        args.model = DEFAULT_MODEL
+        args.ollama = DEFAULT_OLLAMA
+        args.timeout = 180
+        return cmd_plan(args)
     if args.cmd == "verify":
         return verify()
     if args.cmd == "worker":

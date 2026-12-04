@@ -13,6 +13,9 @@ python3 app.py plan --no-llm     # same plan, deterministic
 python3 app.py plan --write-dispatch           # also append the plan to dispatch/queue.jsonl for the agents
 python3 app.py plan --spawn-local 2 [--dry-run] # start up to 2 local Ollama workers on THIS host
 python3 app.py serve 8799        # local read-only mirror of the website page: http://127.0.0.1:8799/agents
+python3 app.py tick --dry-run    # 6-writer cap, same-host slots (F1 monitor + S1 dispatcher)
+python3 app.py dispatch          # write the plan to dispatch/queue.jsonl
+python3 app.py beats             # refresh beats/beats.json (private seat masked)
 python3 app.py verify            # JSON sanity, memory chain, ledger chain, privacy scan
 python3 -m unittest discover -s tests -v
 ```
@@ -29,6 +32,8 @@ Ollama: `OLLAMA_HOST` (default `http://127.0.0.1:11434`), `AB_MODEL` or `--model
 | `beats/` | Heartbeats (beats@2) |
 | `memory/` | Append-only, hash-chained memory |
 | `dispatch/queue.jsonl` | Append-only dispatch queue the agents read |
+| `dispatch/workstreams.json` | Writing cap of 6: four Studio Grok TUI lanes + E1's email run, two TUI lanes at the head of the queue, V1 held |
+| `monitor/` | F1's Heartbeat Monitor v3.2 (r2): beat source for `beats/`, 6-writer cap, same-host slots, Mini 5 GB floor |
 
 ## How the plan is made (SOP-WorkStealing)
 1. Build every helper slot `<agent>--<host>--<n>` from `agents.json`. A slot is busy if it has an ACTIVE or asleep beat, or an open dispatch.

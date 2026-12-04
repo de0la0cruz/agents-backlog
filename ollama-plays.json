@@ -5,13 +5,59 @@
  "default_play": "roster",
  "rules": "Ollama must reply with one play id from this list, verbatim. Plays only read, plan, or append to this app's own memory/plan/dispatch files. Never post, send, upload, delete or sign in.",
  "plays": [
-  {"id": "roster", "cmd": "python3 app.py roster", "kind": "exec", "desc": "11 bots and 44 helper slots: busy on, ACTIVE/PENDING/OFFLINE, impact, assigned task"},
-  {"id": "status", "cmd": "python3 app.py status", "kind": "exec", "desc": "one line per agent plus slot and dispatch counts"},
-  {"id": "plan", "cmd": "python3 app.py plan", "kind": "exec", "desc": "assignment plan for idle slots, reviewed by local Ollama (advisory); writes plans/latest-plan.json and a memory entry"},
-  {"id": "plan-offline", "cmd": "python3 app.py plan --no-llm", "kind": "exec", "desc": "same plan, deterministic, no model call"},
-  {"id": "queue", "cmd": "python3 app.py queue", "kind": "exec", "desc": "dispatch queue state"},
-  {"id": "tasks", "cmd": "python3 app.py tasks", "kind": "exec", "desc": "public master-task import"},
-  {"id": "verify", "cmd": "python3 app.py verify", "kind": "exec", "desc": "JSON sanity, memory chain, ledger chain, privacy scan"},
-  {"id": "export", "cmd": "python3 app.py export", "kind": "exec", "desc": "write export/agents-backlog.public.json (the website's copy)"}
+  {
+   "id": "roster",
+   "cmd": "python3 app.py roster",
+   "kind": "exec",
+   "desc": "11 bots and 44 helper slots: busy on, ACTIVE/PENDING/OFFLINE, impact, assigned task"
+  },
+  {
+   "id": "status",
+   "cmd": "python3 app.py status",
+   "kind": "exec",
+   "desc": "one line per agent plus slot and dispatch counts"
+  },
+  {
+   "id": "plan",
+   "cmd": "python3 app.py plan",
+   "kind": "exec",
+   "desc": "assignment plan for idle slots, reviewed by local Ollama (advisory); writes plans/latest-plan.json and a memory entry"
+  },
+  {
+   "id": "plan-offline",
+   "cmd": "python3 app.py plan --no-llm",
+   "kind": "exec",
+   "desc": "same plan, deterministic, no model call"
+  },
+  {
+   "id": "tick-dry",
+   "cmd": "python3 app.py tick --dry-run",
+   "kind": "exec",
+   "desc": "show the 6-writer plan (TUI lanes + E1 email, V1 held) without writing the queue"
+  },
+  {
+   "id": "queue",
+   "cmd": "python3 app.py queue",
+   "kind": "exec",
+   "desc": "dispatch queue state"
+  },
+  {
+   "id": "tasks",
+   "cmd": "python3 app.py tasks",
+   "kind": "exec",
+   "desc": "public master-task import"
+  },
+  {
+   "id": "verify",
+   "cmd": "python3 app.py verify",
+   "kind": "exec",
+   "desc": "JSON sanity, memory chain, ledger chain, privacy scan"
+  },
+  {
+   "id": "export",
+   "cmd": "python3 app.py export",
+   "kind": "exec",
+   "desc": "write export/agents-backlog.public.json (the website's copy)"
+  }
  ]
 }
