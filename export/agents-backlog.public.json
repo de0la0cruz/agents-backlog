@@ -2,7 +2,7 @@
  "schema": "agents-backlog/public@1",
  "app": "agents-backlog",
  "version": "1.0.0",
- "generatedAt": "2026-12-04T20:25:29Z",
+ "generatedAt": "2026-12-05T00:38:28Z",
  "statusWords": "Never GREEN or LIVE. queued, dispatched, running, done, blocked-on-Edgar, asleep, down, not wired yet.",
  "teams": {
   "Master Team 1": [
@@ -14,6 +14,7 @@
    "gbotf1"
   ],
   "Master Team 2": [
+   "gbotar0",
    "gbote1",
    "gbotv1",
    "gbotq1",
@@ -21,6 +22,7 @@
    "gbotm1"
   ],
   "Master Team 3": [
+   "gbotar0",
    "gbots1",
    "gbotq1",
    "gbotr1",
@@ -55,7 +57,9 @@
    "name": "GbotAR0 · Relay",
    "private": false,
    "rooms": [
-    "Master Team 1"
+    "Master Team 1",
+    "Master Team 2",
+    "Master Team 3"
    ],
    "home_host": "studio",
    "lane": "hub (relay for all three rooms)",
@@ -4052,7 +4056,7 @@
  },
  "beats": {
   "schema": "heartbeat-monitor/beats@2",
-  "generatedAt": "2026-12-04T20:25:29Z",
+  "generatedAt": "2026-12-05T00:38:28Z",
   "rule": "ACTIVE = beat within 10 min; PENDING = no beat yet, asleep (10 min to 6 h) or ended; OFFLINE = down (error or silent over 6 h).",
   "beats": []
  },
@@ -4111,7 +4115,7 @@
   ]
  },
  "sources": {
-  "agents.json": "f0a464c66ddf4917751b23593164852ab799e3154785f5328a8bea800aa1c621",
+  "agents.json": "8fb53d9ab53254f74c728ee7744a7b2cfe66f500aaa70b2abb2cba09631582ef",
   "known-work.json": "a067b36e7578ceec044d53faa05d4138c70f293492f94c7b4b6fdb645d557fa1",
   "critical-path.json": "72bfa097b2e725ff19718cc879c612ddd6de19d52ee4ecb322816eda7294e32b",
   "tasks/bot-candidates.json": "c923117bef0541a71d259276dbe6a7e7f4870e4f86a914e8eb05c0b825c8ed3c",

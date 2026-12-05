@@ -71,7 +71,9 @@ class RosterData(Base):
         for x in a["agents"]:
             self.assertLessEqual(sum(x["slots"].values()), 4)
         self.assertEqual(a["seats"]["Master Team 1"], ["gbotar0", "gbotx1", "gbotm1", "gbotr1", "gbotl1", "gbotf1"])
-        self.assertEqual(a["seats"]["Master Team 3"], ["gbots1", "gbotq1", "gbotr1", "private-seat", "gbotf1"])
+        self.assertEqual(a["seats"]["Master Team 2"], ["gbotar0", "gbote1", "gbotv1", "gbotq1", "gbots1", "gbotm1"])
+        self.assertEqual(a["seats"]["Master Team 3"], ["gbotar0", "gbots1", "gbotq1", "gbotr1", "private-seat", "gbotf1"])
+        self.assertEqual(a["seats_total"], 18)
 
     def test_private_seat_only_named_private_seat(self):
         p = [x for x in json.load(open(os.path.join(self.root, "agents.json")))["agents"] if x["private"]]

@@ -1,9 +1,9 @@
 {
  "schema": "heartbeat-monitor/agents@2",
  "extends": "agents-backlog/agents@1",
- "source": "edgardaiappswebsite/src/rhizome-agents.json (rhizome/agents@1, 2026-12-04 12:55 PM ET) + Edgar's Master Team seats list (12:50 PM ET). Same shape as GbotF1's Heartbeat Monitor agents.json, plus home_host, lane, repo, write_mode and per-host slots.",
+ "source": "edgardaiappswebsite/src/rhizome-agents.json (rhizome/agents@1, 2026-12-04 12:55 PM ET) + Edgar's Master Team seats list (12:50 PM ET). Same shape as GbotF1's Heartbeat Monitor agents.json, plus home_host, lane, repo, write_mode and per-host slots. Amended 2026-12-04 7:45 PM ET (roster per 7:29 AM amendment): GbotAR0 holds seats in Master Teams 1, 2 and 3; 18 seats, 11 bots.",
  "count": 11,
- "seats_total": 16,
+ "seats_total": 18,
  "hosts": [
   "box",
   "studio",
@@ -36,6 +36,7 @@
    "gbotf1"
   ],
   "Master Team 2": [
+   "gbotar0",
    "gbote1",
    "gbotv1",
    "gbotq1",
@@ -43,6 +44,7 @@
    "gbotm1"
   ],
   "Master Team 3": [
+   "gbotar0",
    "gbots1",
    "gbotq1",
    "gbotr1",
@@ -57,10 +59,14 @@
    "name": "GbotAR0 · Relay",
    "private": false,
    "rooms": [
-    "Master Team 1"
+    "Master Team 1",
+    "Master Team 2",
+    "Master Team 3"
    ],
    "teams": [
-    "T1"
+    "T1",
+    "T2",
+    "T3"
    ],
    "home_host": "studio",
    "lane": "hub (relay for all three rooms)",
